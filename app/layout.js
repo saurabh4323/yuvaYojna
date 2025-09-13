@@ -1,5 +1,9 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Navbar from "@/components/Navbar";
+import TranslatedText from "./language/page";
+import { TranslationProvider } from "@/context/TranslationContext";
+import AutoTranslatePage from "@/components/AutoTranslatePage";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,7 +26,14 @@ export default function RootLayout({ children }) {
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <TranslationProvider>
+          <Navbar />
+          <AutoTranslatePage>
+            <main>
+              {children}
+            </main>
+          </AutoTranslatePage>
+        </TranslationProvider>
       </body>
     </html>
   );
