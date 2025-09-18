@@ -1,9 +1,10 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
-import TranslatedText from "./language/page";
 import { TranslationProvider } from "@/context/TranslationContext";
 import AutoTranslatePage from "@/components/AutoTranslatePage";
+import VoiceControlProvider from "@/context/VoiceControlContext";
+import VoiceControlButton from "@/components/VoiceControlButton";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,12 +28,17 @@ export default function RootLayout({ children }) {
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <TranslationProvider>
-          <Navbar />
-          <AutoTranslatePage>
-            <main>
-              {children}
-            </main>
-          </AutoTranslatePage>
+          <VoiceControlProvider>
+            <Navbar />
+            <AutoTranslatePage>
+              <main>
+                {children}
+              </main>
+            </AutoTranslatePage>
+            
+            {/* Voice Control Button - Always visible */}
+            <VoiceControlButton />
+          </VoiceControlProvider>
         </TranslationProvider>
       </body>
     </html>

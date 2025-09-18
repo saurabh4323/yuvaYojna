@@ -1,9 +1,11 @@
 'use client'
 
-import { useState, useEffect } from 'react'
-import { Users, Target, Smartphone, MapPin, GraduationCap, Lightbulb, CheckCircle, ArrowRight, Star, TrendingUp, Globe, Heart, Zap, Award, BookOpen, Briefcase, Map, UserCheck, Brain, Clock, Shield } from 'lucide-react'
-import { useTranslation } from '@/context/TranslationContext'
+import { useState, useEffect } from 'react';
+import { Users, Target, Smartphone, MapPin, GraduationCap, Lightbulb, CheckCircle, ArrowRight, Star, TrendingUp, Globe, Heart, Zap, Award, BookOpen, Briefcase, Map, UserCheck, Brain, Clock, Shield } from 'lucide-react';
+import { useTranslation } from '@/context/TranslationContext';
+import { useVoiceControl } from '@/context/VoiceControlContext';
 export default function PMInternshipLanding() {
+   const { speak, processVoiceCommand } = useVoiceControl();
   const [activeFeature, setActiveFeature] = useState(0)
   const [currentTestimonial, setCurrentTestimonial] = useState(0)
  const { t } = useTranslation()
