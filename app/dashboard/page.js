@@ -28,7 +28,7 @@ export default function PMSchemesPage() {
       route = '/dashboard/yojana';
     }
     
-    speak(`Navigating to ${schemeName}`);
+    // speak(`Navigating to ${schemeName}`);
     console.log(`Navigating to ${route}`);
     
     // Navigate to the route

@@ -29,7 +29,7 @@ const Navbar = () => {
 
   const navigationLinks = [
     { href: '/dashboard', label: 'Dashboard', icon: Home, voiceCommands: ['dashboard', 'home', 'home tab', 'dashboard tab'] },
-    { href: '/dashboard/skills', label: 'Skills', icon: Brain, voiceCommands: ['skills', 'skill', 'skills tab', 'skill tab'] },
+    { href: '/skills', label: 'Skills', icon: Brain, voiceCommands: ['skills', 'skill', 'skills tab', 'skill tab'] },
     { href: '/dashboard/jobs', label: 'Jobs', icon: Briefcase, voiceCommands: ['jobs', 'job', 'jobs tab', 'job tab'] },
     { href: '/dashboard/projects', label: 'Projects', icon: FolderOpen, voiceCommands: ['projects', 'project', 'projects tab', 'project tab'] },
     { href: '/dashboard/ai-insights', label: 'Games', icon: BarChart3, voiceCommands: ['games', 'game', 'games tab', 'game tab', 'ai insights'] },
@@ -40,7 +40,7 @@ const Navbar = () => {
     // Navigation commands
     'home': () => navigateToPage('/dashboard'),
     'dashboard': () => navigateToPage('/dashboard'),
-    'skills': () => navigateToPage('/dashboard/skills'),
+    'skills': () => navigateToPage('/skills'),
     'jobs': () => navigateToPage('/dashboard/jobs'),
     'projects': () => navigateToPage('/dashboard/projects'),
     'games': () => navigateToPage('/dashboard/ai-insights'),
@@ -330,7 +330,7 @@ const Navbar = () => {
                 <a href="/" className="flex items-center">
                   <img
                     className="w-20 h-20"
-                    src="sih.png"
+                    src="/sih.png"
                     alt="YUVA YOJNA Logo"
                   />
                 </a>
