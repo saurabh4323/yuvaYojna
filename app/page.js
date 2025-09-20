@@ -1,10 +1,14 @@
 'use client'
 
 import { useState, useEffect } from 'react';
+import AccessibilityPanel from '@/components/Access';
 import { Users, Target, Smartphone, MapPin, GraduationCap, Lightbulb, CheckCircle, ArrowRight, Star, TrendingUp, Globe, Heart, Zap, Award, BookOpen, Briefcase, Map, UserCheck, Brain, Clock, Shield } from 'lucide-react';
 import { useTranslation } from '@/context/TranslationContext';
 import { useVoiceControl } from '@/context/VoiceControlContext';
 import ModernCarousel from '@/components/Corosel';
+import FormPage from './form/page';
+import Demo3 from '@/components/Faq';
+import AboutUs from './about/page';
 export default function PMInternshipLanding() {
    const { speak, processVoiceCommand } = useVoiceControl();
   const [activeFeature, setActiveFeature] = useState(0)
@@ -79,6 +83,9 @@ export default function PMInternshipLanding() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-emerald-50 to-white">
     <ModernCarousel></ModernCarousel>
+    <FormPage></FormPage>
+    <Demo3></Demo3>
+    <AboutUs></AboutUs>
      
     </div>
   )

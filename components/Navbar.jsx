@@ -1,15 +1,37 @@
 "use client";
 import { useState, useEffect, useRef } from 'react';
+import { useSession } from "next-auth/react";
 import VoiceControlProvider from '@/context/VoiceControlContext';
-import { Menu, X, User, Brain, Briefcase, FolderOpen, FileText, BarChart3, Home, LogOut, Settings, LogIn, Globe, ChevronDown, Mic, MicOff } from 'lucide-react';
+import { 
+  Menu, 
+  X, 
+  User, 
+  Brain, 
+  Briefcase, 
+  FolderOpen, 
+  FileText, 
+  BarChart3, 
+  Home, 
+  LogOut, 
+  Settings, 
+  LogIn, 
+  Globe, 
+  ChevronDown, 
+  Mic, 
+  MicOff,
+  UserCircle,
+  Users
+} from 'lucide-react';
 import { useTranslation } from '@/context/TranslationContext';
 import TranslatedText from '@/app/language/page';
 
 const Navbar = () => {
+  const { data: session, status } = useSession();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isLanguageMenuOpen, setIsLanguageMenuOpen] = useState(false);
   const [userToken, setUserToken] = useState(null);
-  const [isAuthenticated, setIsAuthenticated] = useState(true);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [userProfile, setUserProfile] = useState(null);
   const [isListening, setIsListening] = useState(false);
   const [transcript, setTranscript] = useState('');
   const [voiceFeedback, setVoiceFeedback] = useState('');
@@ -18,27 +40,65 @@ const Navbar = () => {
   const recognitionRef = useRef(null);
   const speechSynthesisRef = useRef(null);
   
-  // Use the real translation context
   const { currentLanguage, changeLanguage, availableLanguages } = useTranslation();
 
-  // Check for userToken on component mount
-  useEffect(() => {
-    const token = localStorage.getItem('userToken');
-    setUserToken(token);
-  }, []);
+useEffect(() => {
+  checkAuthStatus();
+}, [session]);
+
+const checkAuthStatus = async () => {
+  try {
+    if (session?.user) {
+      setUserProfile({
+        name: session.user.name,
+        email: session.user.email,
+        picture: session.user.image
+      });
+      setIsAuthenticated(true);
+      return;
+    }
+
+    const yuvaToken = localStorage.getItem('yuvaToken');
+    if (yuvaToken) {
+      setUserToken(yuvaToken);
+      setIsAuthenticated(true);
+
+      try {
+        const response = await fetch('/api/user/profile', {
+          headers: {
+            'Authorization': `Bearer ${yuvaToken}`
+          }
+        });
+
+        if (response.ok) {
+          const userProfileData = await response.json();
+          setUserProfile(userProfileData);
+        }
+      } catch (profileError) {
+        console.error('Error fetching user profile with YUVA token:', profileError);
+      }
+    } else {
+      setIsAuthenticated(false);
+      setUserProfile(null);
+      setUserToken(null);
+    }
+  } catch (error) {
+    console.error('Error checking authentication status:', error);
+    setIsAuthenticated(false);
+    setUserProfile(null);
+    setUserToken(null);
+  }
+};
 
   const navigationLinks = [
     { href: '/dashboard', label: 'Dashboard', icon: Home, voiceCommands: ['dashboard', 'home', 'home tab', 'dashboard tab'] },
     { href: '/skills', label: 'Skills', icon: Brain, voiceCommands: ['skills', 'skill', 'skills tab', 'skill tab'] },
-    { href: '/community/feed', label: 'community', icon: Briefcase, voiceCommands: ['jobs', 'job', 'jobs tab', 'job tab'] },
-    { href: '/project', label: 'Projects', icon: FolderOpen, voiceCommands: ['projects', 'project', 'projects tab', 'project tab'] },
+    { href: '/dashboard/jobs', label: 'Jobs', icon: Briefcase, voiceCommands: ['jobs', 'job', 'jobs tab', 'job tab'] },
+    { href: '/dashboard/projects', label: 'Projects', icon: FolderOpen, voiceCommands: ['projects', 'project', 'projects tab', 'project tab'] },
     { href: '/dashboard/ai-insights', label: 'Games', icon: BarChart3, voiceCommands: ['games', 'game', 'games tab', 'game tab', 'ai insights'] },
-     { href: '/register', label: 'register', icon: BarChart3, voiceCommands: ['games', 'game', 'games tab', 'game tab', 'ai insights'] },
   ];
 
-  // Voice command mappings with proper language names
   const voiceCommands = {
-    // Navigation commands
     'home': () => navigateToPage('/dashboard'),
     'dashboard': () => navigateToPage('/dashboard'),
     'skills': () => navigateToPage('/skills'),
@@ -46,7 +106,6 @@ const Navbar = () => {
     'projects': () => navigateToPage('/dashboard/projects'),
     'games': () => navigateToPage('/dashboard/ai-insights'),
     
-    // Language commands
     'change language': () => {
       setIsLanguageMenuOpen(true);
       speak('Language menu opened. Say a language name to select it.');
@@ -56,7 +115,6 @@ const Navbar = () => {
       speak('Language menu opened. Say a language name to select it.');
     },
     
-    // Language selection commands with proper language codes
     'english': () => handleVoiceLanguageChange('en'),
     'hindi': () => handleVoiceLanguageChange('hi'),
     'hindustani': () => handleVoiceLanguageChange('hi'),
@@ -67,7 +125,6 @@ const Navbar = () => {
     'chinese': () => handleVoiceLanguageChange('zh'),
     'arabic': () => handleVoiceLanguageChange('ar'),
     
-    // Alternative language commands
     'switch to english': () => handleVoiceLanguageChange('en'),
     'switch to hindi': () => handleVoiceLanguageChange('hi'),
     'switch to spanish': () => handleVoiceLanguageChange('es'),
@@ -77,7 +134,6 @@ const Navbar = () => {
     'switch to chinese': () => handleVoiceLanguageChange('zh'),
     'switch to arabic': () => handleVoiceLanguageChange('ar'),
     
-    // Menu commands
     'open menu': () => {
       setIsMobileMenuOpen(true);
       speak('Mobile menu opened');
@@ -91,28 +147,26 @@ const Navbar = () => {
       speak(isMobileMenuOpen ? 'Menu closed' : 'Menu opened');
     },
     
-    // Auth commands
     'logout': () => handleLogout(),
     'log out': () => handleLogout(),
     'login': () => handleLogin(),
     'log in': () => handleLogin(),
+    'profile': () => handleProfileClick(),
     
-    // Control commands
     'stop listening': () => {
       stopListening();
       speak('Voice control stopped');
     },
     'help': () => {
-      const helpText = 'You can say: home, skills, jobs, projects, games, change language, logout, open menu, close menu, or any language name like english, hindi, spanish.';
+      const helpText = 'You can say: home, skills, jobs, projects, games, change language, logout, profile, open menu, close menu, or any language name like english, hindi, spanish.';
       speak(helpText);
     },
     'commands': () => {
-      const helpText = 'Available commands: navigate to dashboard, skills, jobs, projects, games. Change language by saying english, hindi, spanish, french, german, japanese, chinese, or arabic. Say menu to open or close menu, logout to sign out, or help for this message.';
+      const helpText = 'Available commands: navigate to dashboard, skills, jobs, projects, games. Change language by saying english, hindi, spanish, french, german, japanese, chinese, or arabic. Say menu to open or close menu, logout to sign out, profile to view profile, or help for this message.';
       speak(helpText);
     }
   };
 
-  // Initialize speech recognition
   useEffect(() => {
     if (typeof window !== 'undefined' && 'webkitSpeechRecognition' in window) {
       const recognition = new window.webkitSpeechRecognition();
@@ -128,7 +182,6 @@ const Navbar = () => {
       recognition.onend = () => {
         setIsListening(false);
         if (isVoiceEnabled) {
-          // Restart recognition if voice is still enabled
           setTimeout(() => {
             recognition.start();
           }, 100);
@@ -155,7 +208,6 @@ const Navbar = () => {
       recognitionRef.current = recognition;
     }
 
-    // Initialize speech synthesis
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       speechSynthesisRef.current = window.speechSynthesis;
     }
@@ -169,7 +221,6 @@ const Navbar = () => {
 
   const speak = (text) => {
     if (speechSynthesisRef.current) {
-      // Cancel any ongoing speech
       speechSynthesisRef.current.cancel();
       
       const utterance = new SpeechSynthesisUtterance(text);
@@ -180,7 +231,6 @@ const Navbar = () => {
       setVoiceFeedback(text);
       speechSynthesisRef.current.speak(utterance);
       
-      // Clear feedback after speech
       utterance.onend = () => {
         setVoiceFeedback('');
       };
@@ -206,13 +256,11 @@ const Navbar = () => {
   const processVoiceCommand = (transcript) => {
     console.log('Processing command:', transcript);
     
-    // Check for exact matches first
     if (voiceCommands[transcript]) {
       voiceCommands[transcript]();
       return;
     }
     
-    // Check for partial matches
     for (const [command, action] of Object.entries(voiceCommands)) {
       if (transcript.includes(command)) {
         action();
@@ -220,7 +268,6 @@ const Navbar = () => {
       }
     }
     
-    // Check navigation links with their voice commands
     for (const link of navigationLinks) {
       for (const voiceCommand of link.voiceCommands) {
         if (transcript.includes(voiceCommand)) {
@@ -230,7 +277,6 @@ const Navbar = () => {
       }
     }
     
-    // Check for language names that might not be in exact commands
     const languageMap = {
       'english': 'en',
       'hindi': 'hi',
@@ -250,7 +296,6 @@ const Navbar = () => {
       }
     }
     
-    // If no command found
     speak('Command not recognized. Say help for available commands.');
   };
 
@@ -284,28 +329,49 @@ const Navbar = () => {
     setIsMobileMenuOpen(false);
   };
 
-  const handleLogout = () => {
-    localStorage.removeItem('userToken');
-    setUserToken(null);
-    setIsAuthenticated(false);
-    speak('Logged out successfully');
-    window.location.href = '/login';
+  const handleProfileClick = () => {
+    if (userProfile) {
+      speak('Opening profile page');
+      window.location.href = '/profiles';
+    } else if (userToken) {
+      speak('Opening user profile');
+      window.location.href = `/user/profile/${userToken}`;
+    }
+  };
+
+  const handleLogout = async () => {
+    try {
+     if (session) {
+      const { signOut } = await import("next-auth/react");
+      await signOut({ callbackUrl: "/" });}
+      localStorage.removeItem('yuvaToken');
+      localStorage.removeItem('userToken');
+      
+      setUserToken(null);
+      setUserProfile(null);
+      setIsAuthenticated(false);
+
+      window.location.href = '/login';
+    } catch (error) {
+      console.error('Logout error:', error);
+      localStorage.clear();
+      window.location.href = '/login';
+    }
   };
 
   const handleLogin = () => {
     speak('Redirecting to login page');
-    window.location.href = '/login';
+    window.location.href = '/register';
   };
 
   return (
     <>
-      {/* Voice Control Indicator */}
       {(isListening || voiceFeedback) && (
-        <div className="fixed top-0 left-1/2 transform -translate-x-1/2 z-50 bg-blue-600 text-white px-4 py-2 rounded-b-lg shadow-lg">
+        <div className="fixed top-0 left-1/2 transform -translate-x-1/2 z-50 bg-green-600 text-white px-4 py-2 rounded-b-lg shadow-lg">
           <div className="flex items-center space-x-2">
             {isListening && (
               <>
-                <div className="w-2 h-2 bg-red-500 rounded-full animate-pulse"></div>
+                <div className="w-2 h-2 bg-red-400 rounded-full animate-pulse"></div>
                 <span className="text-sm">Listening...</span>
               </>
             )}
@@ -319,13 +385,11 @@ const Navbar = () => {
         </div>
       )}
 
-      {/* Government Header Strip */}
       <div className="bg-gradient-to-r from-orange-500 via-white to-green-500 h-1"></div>
       
-      <nav className="bg-white shadow-lg">
+      <nav className="bg-white shadow-lg border-b border-green-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between h-20">
-            {/* Logo and Brand */}
             <div className="flex items-center">
               <div className="flex-shrink-0">
                 <a href="/" className="flex items-center">
@@ -338,18 +402,17 @@ const Navbar = () => {
               </div>
             </div>
 
-            {/* Desktop Navigation - Only show if authenticated */}
             {isAuthenticated && (
-              <div className="hidden md:flex items-center space-x-6">
+              <div className="hidden md:flex items-center space-x-8">
                 {navigationLinks.map((link) => {
                   const IconComponent = link.icon;
                   return (
                     <a
                       key={link.href}
                       href={link.href}
-                      className="flex flex-col items-center px-3 py-2 text-gray-600 hover:text-yellow-600 transition-colors duration-200 group"
+                      className="flex flex-col items-center px-4 py-2 text-gray-600 hover:text-green-600 transition-colors duration-200 group"
                     >
-                      <IconComponent className="w-5 h-5 mb-1 group-hover:scale-110 transition-transform duration-200" />
+                      <IconComponent className="w-6 h-6 mb-1 group-hover:scale-110 transition-transform duration-200" />
                       <span className="text-xs font-medium">
                         <TranslatedText>{link.label}</TranslatedText>
                       </span>
@@ -359,54 +422,36 @@ const Navbar = () => {
               </div>
             )}
 
-            {/* Desktop Auth and Language Section */}
-            <div className="hidden md:flex items-center space-x-3">
-              {/* Voice Control Button */}
-              {/* <button
-                onClick={isVoiceEnabled ? stopListening : startListening}
-                className={`p-3 rounded-full transition-all duration-200 ${
-                  isVoiceEnabled
-                    ? 'bg-red-100 text-red-600 hover:bg-red-200'
-                    : 'bg-blue-100 text-blue-600 hover:bg-blue-200'
-                } ${isListening ? 'animate-pulse' : ''}`}
-                title={isVoiceEnabled ? 'Stop Voice Control' : 'Start Voice Control'}
-              >
-                {isVoiceEnabled ? (
-                  <MicOff className="w-5 h-5" />
-                ) : (
-                  <Mic className="w-5 h-5" />
-                )}
-              </button> */}
-              <VoiceControlProvider></VoiceControlProvider>
+            <div className="hidden md:flex items-center space-x-4">
+              <VoiceControlProvider />
 
-              {/* Language Selector */}
               <div className="relative">
                 <button
                   onClick={toggleLanguageMenu}
-                  className="flex items-center px-3 py-2 text-gray-600 hover:text-yellow-600 hover:bg-yellow-50 rounded-full transition-all duration-200"
+                  className="flex items-center px-4 py-2 text-gray-600 hover:text-green-600 hover:bg-green-50 rounded-lg transition-all duration-200 border border-gray-200 hover:border-green-300"
                 >
-                  <Globe className="w-4 h-4 mr-2" />
-                  <span className="text-sm font-medium mr-1">
+                  <Globe className="w-5 h-5 mr-2" />
+                  <span className="text-sm font-medium mr-2">
                     {availableLanguages[currentLanguage]?.flag} {availableLanguages[currentLanguage]?.name}
                   </span>
-                  <ChevronDown className="w-3 h-3" />
+                  <ChevronDown className="w-4 h-4" />
                 </button>
 
-                {/* Language Dropdown */}
                 {isLanguageMenuOpen && (
-                  <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 z-50 max-h-64 overflow-y-auto">
-                    <div className="p-2 bg-blue-50 text-blue-700 text-xs">
-                      💡 Say language name or click to select
+                  <div className="absolute right-0 mt-2 w-52 bg-white rounded-xl shadow-xl border border-gray-200 z-50 max-h-64 overflow-y-auto">
+                    <div className="p-3 bg-green-50 text-green-700 text-xs border-b border-green-100">
+                      <Mic className="w-3 h-3 inline mr-1" />
+                      Say language name or click to select
                     </div>
                     {Object.entries(availableLanguages).map(([code, language]) => (
                       <button
                         key={code}
                         onClick={() => handleLanguageChange(code)}
-                        className={`w-full px-4 py-3 text-left hover:bg-yellow-50 transition-colors duration-200 flex items-center ${
-                          currentLanguage === code ? 'bg-yellow-100 text-yellow-700' : 'text-gray-700'
+                        className={`w-full px-4 py-3 text-left hover:bg-green-50 transition-colors duration-200 flex items-center ${
+                          currentLanguage === code ? 'bg-green-100 text-green-700' : 'text-gray-700'
                         }`}
                       >
-                        <span className="mr-3">{language.flag}</span>
+                        <span className="mr-3 text-lg">{language.flag}</span>
                         <span className="text-sm font-medium">{language.name}</span>
                       </button>
                     ))}
@@ -416,55 +461,52 @@ const Navbar = () => {
 
               {isAuthenticated ? (
                 <>
-                  {/* Profile/Username Display */}
-                  <div className="flex items-center px-4 py-2 bg-yellow-50 rounded-full">
-                    <User className="w-5 h-5 text-yellow-600 mr-2" />
-                    <span className="text-sm font-medium text-gray-700">
-                      <TranslatedText>Profile</TranslatedText>
-                    </span>
-                  </div>
+                 <button
+                  onClick={handleProfileClick}
+                  className="flex items-center px-4 py-2 bg-green-50 hover:bg-green-100 rounded-lg transition-all duration-200 border border-green-200 hover:border-green-300"
+                >
+                  {(session?.user?.image || userProfile?.picture || userProfile?.image) ? (
+                    <img
+                      src={session?.user?.image || userProfile?.picture || userProfile?.image}
+                      alt="Profile"
+                      className="w-8 h-8 rounded-full inline-block mr-2 object-cover"
+                      onError={(e) => {
+                        e.target.style.display = 'none';
+                        const fallback = document.createElement('div');
+                        fallback.className = 'w-8 h-8 rounded-full bg-green-100 flex items-center justify-center mr-2';
+                        fallback.innerHTML = '<svg class="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path></svg>';
+                        e.target.parentNode.insertBefore(fallback, e.target);
+                      }}
+                    />
+                  ) : (
+                    <UserCircle className="w-8 h-8 text-green-600 mr-2" />
+                  )}
                   
-                  {/* Logout Button */}
-                  <button
-                    onClick={handleLogout}
-                    className="px-4 py-2 text-sm font-medium text-yellow-700 hover:text-white hover:bg-yellow-500 rounded-full transition-all duration-200"
-                  >
-                    <TranslatedText>Logout</TranslatedText>
-                  </button>
+                  <div className="text-left">
+                    <div className="text-sm font-medium text-gray-700">
+                      {session?.user?.name.slice(0, 8) || userProfile?.name || 'Profile'}
+                    </div>
+                  </div>
+                </button>
+               
+
+               
                 </>
               ) : (
                 <button
                   onClick={handleLogin}
-                  className="flex items-center px-6 py-2 text-sm font-medium text-white bg-gradient-to-r from-yellow-400 to-yellow-600 hover:from-yellow-500 hover:to-yellow-700 rounded-full transition-all duration-200 shadow-md hover:shadow-lg"
+                  className="flex items-center px-6 py-3 text-sm font-medium text-white bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 rounded-lg transition-all duration-200 shadow-md hover:shadow-lg"
                 >
-                  <LogIn className="w-4 h-4 mr-2" />
-                  <span><TranslatedText>Login</TranslatedText></span>
+                  <Users className="w-4 h-4 mr-2" />
+                  <span><TranslatedText>Register</TranslatedText></span>
                 </button>
               )}
             </div>
 
-            {/* Mobile menu button */}
             <div className="md:hidden flex items-center space-x-2">
-              {/* Voice Control Button for Mobile */}
-              <button
-                onClick={isVoiceEnabled ? stopListening : startListening}
-                className={`p-2 rounded-full transition-all duration-200 ${
-                  isVoiceEnabled
-                    ? 'bg-red-100 text-red-600 hover:bg-red-200'
-                    : 'bg-blue-100 text-blue-600 hover:bg-blue-200'
-                } ${isListening ? 'animate-pulse' : ''}`}
-                title={isVoiceEnabled ? 'Stop Voice Control' : 'Start Voice Control'}
-              >
-                {isVoiceEnabled ? (
-                  <MicOff className="w-5 h-5" />
-                ) : (
-                  <Mic className="w-5 h-5" />
-                )}
-              </button>
-
               <button
                 onClick={toggleMobileMenu}
-                className="inline-flex items-center justify-center p-2 rounded-lg text-gray-600 hover:text-yellow-600 hover:bg-yellow-50 focus:outline-none focus:ring-2 focus:ring-yellow-400"
+                className="inline-flex items-center justify-center p-2 rounded-lg text-gray-600 hover:text-green-600 hover:bg-green-50 focus:outline-none focus:ring-2 focus:ring-green-400"
               >
                 {isMobileMenuOpen ? (
                   <X className="w-6 h-6" />
@@ -476,36 +518,17 @@ const Navbar = () => {
           </div>
         </div>
 
-        {/* Mobile menu */}
         {isMobileMenuOpen && (
-          <div className="md:hidden bg-white shadow-lg">
-            <div className="px-4 pt-2 pb-3 space-y-2">
-              {/* Voice Control Info */}
-              <div className="mb-4 p-3 bg-blue-50 rounded-lg">
-                <div className="flex items-center justify-between mb-2">
-                  <div className="flex items-center">
-                    <Mic className="w-4 h-4 mr-2 text-blue-600" />
-                    <span className="text-sm font-medium text-blue-700">Voice Control</span>
-                  </div>
-                  <button
-                    onClick={isVoiceEnabled ? stopListening : startListening}
-                    className={`px-3 py-1 text-xs rounded-full ${
-                      isVoiceEnabled ? 'bg-red-200 text-red-700' : 'bg-blue-200 text-blue-700'
-                    }`}
-                  >
-                    {isVoiceEnabled ? 'Stop' : 'Start'}
-                  </button>
-                </div>
-                <p className="text-xs text-blue-600">
-                  Say commands like "home", "skills", "change language", "english", or "hindi"
-                </p>
+          <div className="md:hidden bg-white shadow-lg border-t border-green-100">
+            <div className="px-4 pt-2 pb-3 space-y-3">
+              <div className="mb-4">
+                <VoiceControlProvider />
               </div>
 
-              {/* Mobile Language Selector */}
-              <div className="mb-4 p-3 bg-gray-50 rounded-lg">
-                <div className="flex items-center mb-2">
-                  <Globe className="w-4 h-4 mr-2 text-gray-600" />
-                  <span className="text-sm font-medium text-gray-700">
+              <div className="mb-4 p-4 bg-green-50 rounded-xl border border-green-100">
+                <div className="flex items-center mb-3">
+                  <Globe className="w-5 h-5 mr-2 text-green-600" />
+                  <span className="text-sm font-medium text-green-700">
                     <TranslatedText>Select Language</TranslatedText>
                   </span>
                 </div>
@@ -514,31 +537,32 @@ const Navbar = () => {
                     <button
                       key={code}
                       onClick={() => handleLanguageChange(code)}
-                      className={`px-3 py-2 text-left rounded-md text-xs flex items-center ${
+                      className={`px-3 py-2 text-left rounded-lg text-xs flex items-center ${
                         currentLanguage === code 
-                          ? 'bg-yellow-200 text-yellow-800' 
-                          : 'bg-white text-gray-700 hover:bg-yellow-50'
+                          ? 'bg-green-200 text-green-800 border border-green-300' 
+                          : 'bg-white text-gray-700 hover:bg-green-50 border border-gray-200'
                       }`}
                     >
-                      <span className="mr-2">{language.flag}</span>
-                      <span>{language.name}</span>
+                      <span className="mr-2 text-base">{language.flag}</span>
+                      <span className="font-medium">{language.name}</span>
                     </button>
                   ))}
                 </div>
+                  
                 {Object.keys(availableLanguages).length > 8 && (
                   <div className="mt-2 max-h-32 overflow-y-auto">
                     {Object.entries(availableLanguages).slice(8).map(([code, language]) => (
                       <button
                         key={code}
                         onClick={() => handleLanguageChange(code)}
-                        className={`w-full px-3 py-2 text-left rounded-md text-xs flex items-center mt-1 ${
+                        className={`w-full px-3 py-2 text-left rounded-lg text-xs flex items-center mt-1 ${
                           currentLanguage === code 
-                            ? 'bg-yellow-200 text-yellow-800' 
-                            : 'bg-white text-gray-700 hover:bg-yellow-50'
+                            ? 'bg-green-200 text-green-800 border border-green-300' 
+                            : 'bg-white text-gray-700 hover:bg-green-50 border border-gray-200'
                         }`}
                       >
-                        <span className="mr-2">{language.flag}</span>
-                        <span>{language.name}</span>
+                        <span className="mr-2 text-base">{language.flag}</span>
+                        <span className="font-medium">{language.name}</span>
                       </button>
                     ))}
                   </div>
@@ -547,16 +571,15 @@ const Navbar = () => {
 
               {isAuthenticated ? (
                 <>
-                  {/* Navigation Links for authenticated users */}
                   {navigationLinks.map((link) => {
                     const IconComponent = link.icon;
                     return (
                       <a
                         key={link.href}
                         href={link.href}
-                        className="flex flex-col items-center py-4 px-3 text-gray-600 hover:text-yellow-600 hover:bg-yellow-50 rounded-lg transition-all duration-200"
+                        className="flex items-center py-4 px-4 text-gray-600 hover:text-green-600 hover:bg-green-50 rounded-lg transition-all duration-200 border border-gray-200 hover:border-green-300"
                       >
-                        <IconComponent className="w-6 h-6 mb-2" />
+                        <IconComponent className="w-6 h-6 mr-4" />
                         <span className="text-sm font-medium">
                           <TranslatedText>{link.label}</TranslatedText>
                         </span>
@@ -564,30 +587,49 @@ const Navbar = () => {
                     );
                   })}
                   
-                  {/* Mobile Profile and Logout Section */}
-                  <div className="pt-4 mt-4 space-y-2">
-                    <div className="flex items-center justify-center py-3 px-4 bg-yellow-50 rounded-lg">
-                      <User className="w-5 h-5 text-yellow-600 mr-2" />
-                      <span className="text-sm font-medium text-gray-700">
-                        <TranslatedText>Profile</TranslatedText>
-                      </span>
+                  <button
+                    onClick={handleProfileClick}
+                    className="w-full flex items-center justify-center py-4 px-4 bg-green-50 hover:bg-green-100 rounded-lg border border-green-200 hover:border-green-300 transition-all duration-200"
+                  >
+                    {(session?.user?.image || userProfile?.picture || userProfile?.image) ? (
+                      <img 
+                        src={session?.user?.image || userProfile?.picture || userProfile?.image} 
+                        alt="Profile" 
+                        className="w-8 h-8 rounded-full mr-3 border-2 border-green-300 object-cover"
+                        onError={(e) => {
+                          e.target.style.display = 'none';
+                          const fallback = document.createElement('div');
+                          fallback.className = 'w-8 h-8 rounded-full bg-green-100 flex items-center justify-center mr-3 border-2 border-green-300';
+                          fallback.innerHTML = '<svg class="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path></svg>';
+                          e.target.parentNode.insertBefore(fallback, e.target);
+                        }}
+                      />
+                    ) : (
+                      <UserCircle className="w-8 h-8 text-green-600 mr-3" />
+                    )}
+                    <div className="flex-1 text-left">
+                      <div className="text-sm font-medium text-gray-700">
+                        {session?.user?.name || userProfile?.name || <TranslatedText>Profile</TranslatedText>}
+                      </div>
                     </div>
-                    <button
-                      onClick={handleLogout}
-                      className="w-full py-3 px-4 text-sm font-medium text-yellow-700 hover:text-white hover:bg-yellow-500 rounded-lg transition-all duration-200"
-                    >
-                      <TranslatedText>Logout</TranslatedText>
-                    </button>
-                  </div>
+                  </button>
+                  
+                  <button
+                    onClick={handleLogout}
+                    className="w-full flex items-center justify-center py-4 px-4 text-sm font-medium text-red-600 hover:text-white hover:bg-red-500 border border-red-200 hover:border-red-500 rounded-lg transition-all duration-200"
+                  >
+                    <LogOut className="w-5 h-5 mr-2" />
+                    <TranslatedText>Logout</TranslatedText>
+                  </button>
                 </>
               ) : (
                 <div className="py-4">
                   <button
                     onClick={handleLogin}
-                    className="w-full flex items-center justify-center px-4 py-3 text-base font-medium text-white bg-gradient-to-r from-yellow-400 to-yellow-600 hover:from-yellow-500 hover:to-yellow-700 rounded-lg transition-all duration-200 shadow-md"
+                    className="w-full flex items-center justify-center px-4 py-4 text-base font-medium text-white bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 rounded-lg transition-all duration-200 shadow-md"
                   >
-                    <LogIn className="w-5 h-5 mr-2" />
-                    <span><TranslatedText>Login to Access Dashboard</TranslatedText></span>
+                    <Users className="w-5 h-5 mr-2" />
+                    <span><TranslatedText>Register to Access Dashboard</TranslatedText></span>
                   </button>
                 </div>
               )}
@@ -596,7 +638,6 @@ const Navbar = () => {
         )}
       </nav>
 
-      {/* Click outside to close language dropdown */}
       {isLanguageMenuOpen && (
         <div 
           className="fixed inset-0 z-40" 

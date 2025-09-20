@@ -14,13 +14,13 @@ const CompactCarousel = () => {
     },
     {
       id: 2,
-      src: 'slider2..png',
+      src: 'ss5.png',
       alt: 'Green technology',
       href: '#innovation'
     },
     {
       id: 3,
-      src: 'slider3.png',
+      src: 'https://www.myscheme.gov.in/_next/image?url=https%3A%2F%2Fcdn.myscheme.in%2Fimages%2Fslideshow%2Fbanner4.webp&w=1920&q=75',
       alt: 'Clean solutions',
       href: '#solutions'
     }

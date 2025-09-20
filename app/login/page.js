@@ -239,7 +239,7 @@ export default function YuvaYojnaLoginPage() {
           <p className="text-center text-gray-600 mt-6">
             Don't have an account?{" "}
             <button
-              onClick={() => (window.location.href = "/yuva-yojna/register")}
+              onClick={() => (window.location.href = "/register")}
               className="text-green-600 hover:underline font-semibold"
             >
               Create Account
