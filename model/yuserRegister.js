@@ -4,13 +4,13 @@ const yuserRegisterSchema = new mongoose.Schema(
   {
     fullName: {
       type: String,
-      required: true,
+    
       trim: true,
       maxlength: 255
     },
     email: {
       type: String,
-      required: true,
+     
       unique: true,
       lowercase: true,
       trim: true,
@@ -25,7 +25,7 @@ const yuserRegisterSchema = new mongoose.Schema(
     },
     phone: {
       type: String,
-      required: true,
+    
       trim: true,
       match: [
         /^[\+]?[1-9][\d]{0,15}$/,
@@ -43,7 +43,7 @@ const yuserRegisterSchema = new mongoose.Schema(
     },
     gender:{
       type: String,
-      required: true,
+   
     },
     password: {
       type: String,
