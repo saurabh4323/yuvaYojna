@@ -33,6 +33,7 @@ const Navbar = () => {
     { href: '/community/feed', label: 'community', icon: Briefcase, voiceCommands: ['jobs', 'job', 'jobs tab', 'job tab'] },
     { href: '/project', label: 'Projects', icon: FolderOpen, voiceCommands: ['projects', 'project', 'projects tab', 'project tab'] },
     { href: '/dashboard/ai-insights', label: 'Games', icon: BarChart3, voiceCommands: ['games', 'game', 'games tab', 'game tab', 'ai insights'] },
+     { href: '/register', label: 'register', icon: BarChart3, voiceCommands: ['games', 'game', 'games tab', 'game tab', 'ai insights'] },
   ];
 
   // Voice command mappings with proper language names
