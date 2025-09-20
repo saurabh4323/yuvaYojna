@@ -30,8 +30,8 @@ const Navbar = () => {
   const navigationLinks = [
     { href: '/dashboard', label: 'Dashboard', icon: Home, voiceCommands: ['dashboard', 'home', 'home tab', 'dashboard tab'] },
     { href: '/skills', label: 'Skills', icon: Brain, voiceCommands: ['skills', 'skill', 'skills tab', 'skill tab'] },
-    { href: '/dashboard/jobs', label: 'Jobs', icon: Briefcase, voiceCommands: ['jobs', 'job', 'jobs tab', 'job tab'] },
-    { href: '/dashboard/projects', label: 'Projects', icon: FolderOpen, voiceCommands: ['projects', 'project', 'projects tab', 'project tab'] },
+    { href: '/community/feed', label: 'community', icon: Briefcase, voiceCommands: ['jobs', 'job', 'jobs tab', 'job tab'] },
+    { href: '/project', label: 'Projects', icon: FolderOpen, voiceCommands: ['projects', 'project', 'projects tab', 'project tab'] },
     { href: '/dashboard/ai-insights', label: 'Games', icon: BarChart3, voiceCommands: ['games', 'game', 'games tab', 'game tab', 'ai insights'] },
   ];
 
