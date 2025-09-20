@@ -4,6 +4,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { Search, Plus, Minus, ExternalLink, MapPin, Building, Tag, ChevronDown, ChevronRight } from 'lucide-react';
 
 const GovernmentSchemesPortal = () => {
+  const skills = ['JavaScript', 'Python', 'React', 'Node.js', 'Django', 'Machine Learning', 'Data Science'];
   const [schemesData, setSchemesData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -438,6 +439,13 @@ const GovernmentSchemesPortal = () => {
                     className="inline-flex items-center px-4 py-2 bg-green-600 text-white text-sm font-medium rounded-lg hover:bg-green-700 transition-colors"
                   >
                     View Details
+                    <ExternalLink size={14} className="ml-2" />
+                  </button>
+                  &nbsp;&nbsp;
+                   <button  
+                    className="inline-flex items-center px-4 py-2 bg-green-600 text-white text-sm font-medium rounded-lg hover:bg-green-700 transition-colors"
+                  >
+                    AI Roadmap
                     <ExternalLink size={14} className="ml-2" />
                   </button>
                 </div>
