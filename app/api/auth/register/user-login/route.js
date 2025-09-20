@@ -1,7 +1,7 @@
 import yuserRegisterSchema from "@/model/yuserRegister";
-import connectdb from "@/config/Db";
+import connectdb from "@/config/ConnectDb";
 import { NextResponse } from "next/server";
-import bcrypt from "bcrypt";
+import bcrypt from "bcryptjs";
 
 export async function POST(req) {
   await connectdb();
