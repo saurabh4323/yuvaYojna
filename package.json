@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "@google-cloud/translate": "^9.2.0",
+    "@google/generative-ai": "^0.24.1",
     "axios": "^1.12.2",
     "bcryptjs": "^3.0.2",
     "lucide-react": "^0.544.0",
