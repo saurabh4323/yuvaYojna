@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
-import { Search, Plus, Minus, ExternalLink, MapPin, Building, Tag, ChevronDown, ChevronRight } from 'lucide-react';
+import { Search, Plus, Minus, ExternalLink, MapPin, Building, Tag, ChevronDown, ChevronRight, Volume2, VolumeX } from 'lucide-react';
 import { useDaisyTheme } from '@/context/DaisyThemeContext';
 
 const GovernmentSchemesPortal = () => {
@@ -37,6 +37,9 @@ const GovernmentSchemesPortal = () => {
     employment: false,
     occupation: false
   });
+  const [speechSynthesis, setSpeechSynthesis] = useState(null);
+  const [currentSpeaking, setCurrentSpeaking] = useState(null);
+  const [isSpeaking, setIsSpeaking] = useState(false);
 
   // Fetch data from gov.json
   useEffect(() => {
@@ -57,6 +60,22 @@ const GovernmentSchemesPortal = () => {
 
     fetchData();
   }, []);
+
+  // Initialize Speech Synthesis
+  useEffect(() => {
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      setSpeechSynthesis(window.speechSynthesis);
+    }
+  }, []);
+
+  // Clean up speech on component unmount
+  useEffect(() => {
+    return () => {
+      if (speechSynthesis) {
+        speechSynthesis.cancel();
+      }
+    };
+  }, [speechSynthesis]);
 
   // Function to load more schemes from different files
   const loadMoreSchemes = async () => {
@@ -147,6 +166,57 @@ const GovernmentSchemesPortal = () => {
 
   const handleApplyNow = (slug) => {
     window.open(`https://www.myscheme.gov.in/schemes/${slug}`, '_blank');
+  };
+
+  const handleReadAloud = (scheme) => {
+    if (!speechSynthesis) {
+      alert('Speech synthesis not supported in this browser');
+      return;
+    }
+
+    // If currently speaking this scheme, stop it
+    if (currentSpeaking === scheme.id && isSpeaking) {
+      speechSynthesis.cancel();
+      setCurrentSpeaking(null);
+      setIsSpeaking(false);
+      return;
+    }
+
+    // If speaking something else, stop it first
+    if (isSpeaking) {
+      speechSynthesis.cancel();
+    }
+
+    // Create text to read
+    const textToRead = `
+      Scheme Name: ${scheme.fields.schemeName}.
+      Ministry: ${scheme.fields.nodalMinistryName}.
+      State: ${scheme.fields.beneficiaryState?.[0] || 'All States'}.
+      Level: ${scheme.fields.level}.
+      Description: ${scheme.fields.briefDescription}
+    `;
+
+    const utterance = new SpeechSynthesisUtterance(textToRead);
+    utterance.rate = 0.9;
+    utterance.pitch = 1;
+    utterance.volume = 0.8;
+
+    utterance.onstart = () => {
+      setCurrentSpeaking(scheme.id);
+      setIsSpeaking(true);
+    };
+
+    utterance.onend = () => {
+      setCurrentSpeaking(null);
+      setIsSpeaking(false);
+    };
+
+    utterance.onerror = () => {
+      setCurrentSpeaking(null);
+      setIsSpeaking(false);
+    };
+
+    speechSynthesis.speak(utterance);
   };
 
   if (loading) {
@@ -342,7 +412,8 @@ const GovernmentSchemesPortal = () => {
           <div className="card bg-base-100 shadow-xl mb-6">
             <div className="card-body p-6 border-b border-base-300">
               <div className="form-control">
-                <div className="input-group">
+                <div className="input-group relative">
+                 <Search size={14} className="absolute left-2 top-1/2 -translate-y-1/2 text-gray-400" />
                   <input
                     type="text"
                     placeholder='For an exact match, put the words in quotes. For example: "Scheme Name".'
@@ -350,15 +421,11 @@ const GovernmentSchemesPortal = () => {
                     onChange={(e) => setSearchTerm(e.target.value)}
                     className="input input-bordered w-full"
                   />
-                  <button className="btn btn-primary">
-                    <Search size={16} />
-                  </button>
+                  
+                  
+                  
                 </div>
-                <label className="label">
-                  <span className="label-text-alt opacity-70">
-                    For an exact match, put the words in quotes. For example: "Scheme Name".
-                  </span>
-                </label>
+               
               </div>
             </div>
 
@@ -372,7 +439,7 @@ const GovernmentSchemesPortal = () => {
                     selectedLevel === tab ? 'tab-active' : ''
                   }`}
                 >
-                  {tab}
+                   &nbsp;&nbsp;   {tab}     &nbsp;&nbsp;
                 </button>
               ))}
             </div>
@@ -384,7 +451,7 @@ const GovernmentSchemesPortal = () => {
               <div key={scheme.id} className="card bg-base-100 shadow-xl hover:shadow-2xl transition-shadow">
                 <div className="card-body">
                   <h3 className="card-title text-lg hover:text-primary cursor-pointer">
-                    {scheme.fields.schemeName}
+                    {scheme.fields.schemeName} 
                   </h3>
                   
                   <div className="flex items-center gap-4 text-sm opacity-70 mb-3">
@@ -437,6 +504,32 @@ const GovernmentSchemesPortal = () => {
                     <button className="btn btn-secondary btn-sm">
                       AI Roadmap
                       <ExternalLink size={14} />
+                    </button>
+                    <button
+                      onClick={() => handleReadAloud(scheme)}
+                      className={`btn btn-outline btn-sm ${
+                        currentSpeaking === scheme.id && isSpeaking 
+                          ? 'btn-error' 
+                          : 'btn-info'
+                      }`}
+                      disabled={!speechSynthesis}
+                      title={
+                        currentSpeaking === scheme.id && isSpeaking 
+                          ? 'Stop Reading' 
+                          : 'Read Aloud'
+                      }
+                    >
+                      {currentSpeaking === scheme.id && isSpeaking ? (
+                        <>
+                          <VolumeX size={14} />
+                          Stop
+                        </>
+                      ) : (
+                        <>
+                          <Volume2 size={14} />
+                          Read Aloud
+                        </>
+                      )}
                     </button>
                   </div>
                 </div>

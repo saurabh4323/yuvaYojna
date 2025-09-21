@@ -44,7 +44,7 @@ const FloatingThemeSelector = () => {
   }, [isOpen]);
 
   return (
-    <div className="floating-theme-container fixed bottom-36 right-56" style={{ zIndex: 9999 }}>
+    <div className="floating-theme-container fixed top-90 right-1" style={{ zIndex: 9999 }}>
       {/* Floating Theme Button */}
       <button
         onClick={toggleDropdown}
