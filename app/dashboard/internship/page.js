@@ -2,8 +2,10 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import { Search, Plus, Minus, ExternalLink, MapPin, Building, Tag, ChevronDown, ChevronRight } from 'lucide-react';
+import { useDaisyTheme } from '@/context/DaisyThemeContext';
 
 const GovernmentSchemesPortal = () => {
+  const { theme } = useDaisyTheme();
   const skills = ['JavaScript', 'Python', 'React', 'Node.js', 'Django', 'Machine Learning', 'Data Science'];
   const [schemesData, setSchemesData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -149,10 +151,10 @@ const GovernmentSchemesPortal = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+      <div className="min-h-screen bg-base-200 flex items-center justify-center" data-theme={theme}>
         <div className="text-center">
-          <div className="animate-spin rounded-full h-16 w-16 border-b-4 border-green-600 mx-auto mb-4"></div>
-          <p className="text-gray-700 text-lg">Loading Government Schemes...</p>
+          <div className="loading loading-spinner loading-lg text-primary mb-4"></div>
+          <p className="text-base-content text-lg">Loading Government Schemes...</p>
         </div>
       </div>
     );
@@ -160,27 +162,25 @@ const GovernmentSchemesPortal = () => {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="text-center bg-white p-8 rounded-lg shadow">
-          <p className="text-red-600 text-lg">{error}</p>
+      <div className="min-h-screen bg-base-200 flex items-center justify-center" data-theme={theme}>
+        <div className="alert alert-error max-w-md">
+          <p className="text-lg">{error}</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50" style={{ fontSize: `${fontSize}px` }}>
-     
-
+    <div className="min-h-screen bg-base-200" style={{ fontSize: `${fontSize}px` }} data-theme={theme}>
       <div className="max-w-full mx-auto px-6 py-6 flex gap-6">
         {/* Sidebar Filters */}
-        <aside className="w-80 bg-white rounded-lg shadow-sm h-fit sticky top-6">
-          <div className="p-6">
+        <aside className="w-80 card bg-base-100 shadow-xl h-fit sticky top-6">
+          <div className="card-body">
             <div className="flex items-center justify-between mb-6">
-              <h2 className="text-lg font-semibold text-gray-900">Filter By</h2>
+              <h2 className="text-lg font-semibold text-base-content">Filter By</h2>
               <button 
                 onClick={resetFilters}
-                className="text-green-600 text-sm hover:underline"
+                className="btn btn-link btn-sm text-primary p-0"
               >
                 Reset Filters
               </button>
@@ -188,11 +188,13 @@ const GovernmentSchemesPortal = () => {
 
             {/* State Filter */}
             <div className="mb-6">
-              <label className="block text-sm font-medium text-gray-700 mb-2">State</label>
+              <label className="label">
+                <span className="label-text font-medium">State</span>
+              </label>
               <select
                 value={selectedState}
                 onChange={(e) => setSelectedState(e.target.value)}
-                className="w-full text-black p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                className="select select-bordered w-full"
               >
                 <option value="">Select State</option>
                 {schemesData?.facets?.find(f => f.identifier === 'beneficiaryState')?.entries?.map(entry => (
@@ -207,24 +209,24 @@ const GovernmentSchemesPortal = () => {
             <div className="mb-6">
               <button
                 onClick={() => toggleFilter('schemeCategory')}
-                className="flex items-center justify-between w-full text-left text-sm font-medium text-gray-700 mb-2"
+                className="btn btn-ghost btn-sm justify-between w-full p-0"
               >
-                Scheme Category
+                <span className="label-text font-medium">Scheme Category</span>
                 {expandedFilters.schemeCategory ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
               </button>
               {expandedFilters.schemeCategory && (
-                <div className="space-y-2 max-h-48 overflow-y-auto">
+                <div className="space-y-2 max-h-48 overflow-y-auto mt-2">
                   {schemesData?.facets?.find(f => f.identifier === 'schemeCategory')?.entries?.map(entry => (
-                    <label key={entry.label} className="flex items-center space-x-2 cursor-pointer">
+                    <label key={entry.label} className="label cursor-pointer justify-start">
                       <input
                         type="radio"
                         name="category"
                         value={entry.label}
                         checked={selectedCategory === entry.label}
                         onChange={(e) => setSelectedCategory(e.target.value)}
-                        className="text-green-600 focus:ring-green-500"
+                        className="radio radio-primary radio-sm mr-2"
                       />
-                      <span className="text-sm text-gray-700">
+                      <span className="label-text text-sm">
                         {entry.label} 
                       </span>
                     </label>
@@ -237,24 +239,24 @@ const GovernmentSchemesPortal = () => {
             <div className="mb-6">
               <button
                 onClick={() => toggleFilter('gender')}
-                className="flex items-center justify-between w-full text-left text-sm font-medium text-gray-700 mb-2"
+                className="btn btn-ghost btn-sm justify-between w-full p-0"
               >
-                Gender
+                <span className="label-text font-medium">Gender</span>
                 {expandedFilters.gender ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
               </button>
               {expandedFilters.gender && (
-                <div className="space-y-2">
+                <div className="space-y-2 mt-2">
                   {schemesData?.facets?.find(f => f.identifier === 'gender')?.entries?.map(entry => (
-                    <label key={entry.label} className="flex items-center space-x-2 cursor-pointer">
+                    <label key={entry.label} className="label cursor-pointer justify-start">
                       <input
                         type="radio"
                         name="gender"
                         value={entry.label}
                         checked={selectedGender === entry.label}
                         onChange={(e) => setSelectedGender(e.target.value)}
-                        className="text-green-600 focus:ring-green-500"
+                        className="radio radio-primary radio-sm mr-2"
                       />
-                      <span className="text-sm text-gray-700">
+                      <span className="label-text text-sm">
                         {entry.label} ({entry.count})
                       </span>
                     </label>
@@ -267,24 +269,24 @@ const GovernmentSchemesPortal = () => {
             <div className="mb-6">
               <button
                 onClick={() => toggleFilter('caste')}
-                className="flex items-center justify-between w-full text-left text-sm font-medium text-gray-700 mb-2"
+                className="btn btn-ghost btn-sm justify-between w-full p-0"
               >
-                Caste
+                <span className="label-text font-medium">Caste</span>
                 {expandedFilters.caste ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
               </button>
               {expandedFilters.caste && (
-                <div className="space-y-2">
+                <div className="space-y-2 mt-2">
                   {schemesData?.facets?.find(f => f.identifier === 'caste')?.entries?.map(entry => (
-                    <label key={entry.label} className="flex items-center space-x-2 cursor-pointer">
+                    <label key={entry.label} className="label cursor-pointer justify-start">
                       <input
                         type="radio"
                         name="caste"
                         value={entry.label}
                         checked={selectedCaste === entry.label}
                         onChange={(e) => setSelectedCaste(e.target.value)}
-                        className="text-green-600 focus:ring-green-500"
+                        className="radio radio-primary radio-sm mr-2"
                       />
-                      <span className="text-sm text-gray-700">
+                      <span className="label-text text-sm">
                         {entry.label} ({entry.count})
                       </span>
                     </label>
@@ -295,47 +297,41 @@ const GovernmentSchemesPortal = () => {
 
             {/* Special Checkboxes */}
             <div className="space-y-4">
-              <div>
-                <label className="flex items-center space-x-2 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={selectedMinority === 'Yes'}
-                    onChange={(e) => setSelectedMinority(e.target.checked ? 'Yes' : '')}
-                    className="text-green-600 focus:ring-green-500"
-                  />
-                  <span className="text-sm text-gray-700">
-                    Minority (68)
-                  </span>
-                </label>
-              </div>
+              <label className="label cursor-pointer justify-start">
+                <input
+                  type="checkbox"
+                  checked={selectedMinority === 'Yes'}
+                  onChange={(e) => setSelectedMinority(e.target.checked ? 'Yes' : '')}
+                  className="checkbox checkbox-primary checkbox-sm mr-2"
+                />
+                <span className="label-text text-sm">
+                  Minority (68)
+                </span>
+              </label>
               
-              <div>
-                <label className="flex items-center space-x-2 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={selectedDisability === 'Yes'}
-                    onChange={(e) => setSelectedDisability(e.target.checked ? 'Yes' : '')}
-                    className="text-green-600 focus:ring-green-500"
-                  />
-                  <span className="text-sm text-gray-700">
-                    Differently Abled (295)
-                  </span>
-                </label>
-              </div>
+              <label className="label cursor-pointer justify-start">
+                <input
+                  type="checkbox"
+                  checked={selectedDisability === 'Yes'}
+                  onChange={(e) => setSelectedDisability(e.target.checked ? 'Yes' : '')}
+                  className="checkbox checkbox-primary checkbox-sm mr-2"
+                />
+                <span className="label-text text-sm">
+                  Differently Abled (295)
+                </span>
+              </label>
 
-              <div>
-                <label className="flex items-center space-x-2 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={selectedBpl === 'Yes'}
-                    onChange={(e) => setSelectedBpl(e.target.checked ? 'Yes' : '')}
-                    className="text-green-600 focus:ring-green-500"
-                  />
-                  <span className="text-sm text-gray-700">
-                    Below Poverty Line (160)
-                  </span>
-                </label>
-              </div>
+              <label className="label cursor-pointer justify-start">
+                <input
+                  type="checkbox"
+                  checked={selectedBpl === 'Yes'}
+                  onChange={(e) => setSelectedBpl(e.target.checked ? 'Yes' : '')}
+                  className="checkbox checkbox-primary checkbox-sm mr-2"
+                />
+                <span className="label-text text-sm">
+                  Below Poverty Line (160)
+                </span>
+              </label>
             </div>
           </div>
         </aside>
@@ -343,74 +339,73 @@ const GovernmentSchemesPortal = () => {
         {/* Main Content */}
         <main className="flex-1">
           {/* Search and Tabs */}
-          <div className="bg-white rounded-lg shadow-sm mb-6">
-            <div className="p-6 border-b">
-              <div className="relative">
-                <Search className="absolute left-3 top-3 text-gray-400" size={20} />
-                <input
-                  type="text"
-                  placeholder='For an exact match, put the words in quotes. For example: "Scheme Name".'
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full text-black pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
-                />
-                <button className="absolute right-2 top-2 bg-green-600 text-white p-2 rounded-lg hover:bg-green-700">
-                  <Search size={16} />
-                </button>
+          <div className="card bg-base-100 shadow-xl mb-6">
+            <div className="card-body p-6 border-b border-base-300">
+              <div className="form-control">
+                <div className="input-group">
+                  <input
+                    type="text"
+                    placeholder='For an exact match, put the words in quotes. For example: "Scheme Name".'
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                    className="input input-bordered w-full"
+                  />
+                  <button className="btn btn-primary">
+                    <Search size={16} />
+                  </button>
+                </div>
+                <label className="label">
+                  <span className="label-text-alt opacity-70">
+                    For an exact match, put the words in quotes. For example: "Scheme Name".
+                  </span>
+                </label>
               </div>
-              <p className="text-xs text-gray-500 mt-2">
-                For an exact match, put the words in quotes. For example: "Scheme Name".
-              </p>
             </div>
 
             {/* Tabs */}
-            <div className="flex border-b">
+            <div className="tabs tabs-bordered">
               {['All Schemes', 'State Schemes', 'Central Schemes'].map((tab) => (
                 <button
                   key={tab}
                   onClick={() => setSelectedLevel(tab)}
-                  className={`px-6 py-3 text-sm font-medium border-b-2 transition-colors ${
-                    selectedLevel === tab
-                      ? 'border-green-500 text-green-600'
-                      : 'border-transparent text-gray-500 hover:text-gray-700'
+                  className={`tab tab-bordered ${
+                    selectedLevel === tab ? 'tab-active' : ''
                   }`}
                 >
                   {tab}
                 </button>
               ))}
             </div>
-
-       
           </div>
 
           {/* Schemes List */}
           <div className="space-y-6">
             {filteredSchemes.slice(0, itemsToShow).map((scheme) => (
-              <div key={scheme.id} className="bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow">
-                <div className="p-6">
-                  <h3 className="text-lg font-semibold text-gray-900 mb-2 hover:text-green-600 cursor-pointer">
+              <div key={scheme.id} className="card bg-base-100 shadow-xl hover:shadow-2xl transition-shadow">
+                <div className="card-body">
+                  <h3 className="card-title text-lg hover:text-primary cursor-pointer">
                     {scheme.fields.schemeName}
                   </h3>
                   
-                  <div className="flex items-center space-x-4 text-sm text-gray-600 mb-3">
-                    <span className="flex items-center space-x-1">
+                  <div className="flex items-center gap-4 text-sm opacity-70 mb-3">
+                    <div className="flex items-center gap-1">
                       <Building size={14} />
                       <span>{scheme.fields.nodalMinistryName}</span>
-                    </span>
-                    <span className="flex items-center space-x-1">
+                    </div>
+                    <div className="flex items-center gap-1">
                       <MapPin size={14} />
                       <span>{scheme.fields.beneficiaryState?.[0] || 'All States'}</span>
-                    </span>
-                    <span className={`px-2 py-1 rounded text-xs font-medium ${
+                    </div>
+                    <div className={`badge ${
                       scheme.fields.level === 'Central' 
-                        ? 'bg-blue-100 text-blue-800' 
-                        : 'bg-green-100 text-green-800'
+                        ? 'badge-info' 
+                        : 'badge-success'
                     }`}>
                       {scheme.fields.level}
-                    </span>
+                    </div>
                   </div>
 
-                  <p className="text-gray-700 mb-4 leading-relaxed">
+                  <p className="text-base-content/80 mb-4 leading-relaxed">
                     {scheme.fields.briefDescription}
                   </p>
 
@@ -418,36 +413,32 @@ const GovernmentSchemesPortal = () => {
                   {scheme.fields.tags && scheme.fields.tags.length > 0 && (
                     <div className="flex flex-wrap gap-2 mb-4">
                       {scheme.fields.tags.slice(0, 8).map((tag, index) => (
-                        <span
-                          key={index}
-                          className="inline-flex items-center px-2 py-1 text-xs bg-gray-100 text-gray-700 rounded border hover:bg-gray-200 transition-colors"
-                        >
+                        <div key={index} className="badge badge-outline badge-sm">
                           {tag}
-                        </span>
+                        </div>
                       ))}
                       {scheme.fields.tags.length > 8 && (
-                        <span className="text-xs text-gray-500">
+                        <span className="text-xs opacity-60">
                           +{scheme.fields.tags.length - 8} more
                         </span>
                       )}
                     </div>
                   )}
 
-                  {/* Action Button */}
-                  <button
-                    onClick={() => handleApplyNow(scheme.fields.slug)}
-                    className="inline-flex items-center px-4 py-2 bg-green-600 text-white text-sm font-medium rounded-lg hover:bg-green-700 transition-colors"
-                  >
-                    View Details
-                    <ExternalLink size={14} className="ml-2" />
-                  </button>
-                  &nbsp;&nbsp;
-                   <button  
-                    className="inline-flex items-center px-4 py-2 bg-green-600 text-white text-sm font-medium rounded-lg hover:bg-green-700 transition-colors"
-                  >
-                    AI Roadmap
-                    <ExternalLink size={14} className="ml-2" />
-                  </button>
+                  {/* Action Buttons */}
+                  <div className="card-actions justify-start">
+                    <button
+                      onClick={() => handleApplyNow(scheme.fields.slug)}
+                      className="btn btn-primary btn-sm"
+                    >
+                      View Details
+                      <ExternalLink size={14} />
+                    </button>
+                    <button className="btn btn-secondary btn-sm">
+                      AI Roadmap
+                      <ExternalLink size={14} />
+                    </button>
+                  </div>
                 </div>
               </div>
             ))}
@@ -460,26 +451,21 @@ const GovernmentSchemesPortal = () => {
                 <button
                   onClick={loadMoreSchemes}
                   disabled={loadingMore}
-                  className="bg-green-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-green-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center space-x-2 mx-auto"
+                  className="btn btn-primary btn-lg"
                 >
                   {loadingMore ? (
                     <>
-                      <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
-                      <span>Loading More Schemes...</span>
+                      <span className="loading loading-spinner loading-sm"></span>
+                      Loading More Schemes...
                     </>
                   ) : (
-                    <>
-                      <span>Load More Schemes</span>
-                      <span className="text-sm opacity-80">
-                       
-                      </span>
-                    </>
+                    'Load More Schemes'
                   )}
                 </button>
               ) : (
                 <button
                   onClick={() => setItemsToShow(prev => prev + 10)}
-                  className="bg-white border-2 border-green-600 text-green-600 px-6 py-3 rounded-lg font-medium hover:bg-green-50 transition-colors"
+                  className="btn btn-outline btn-primary btn-lg"
                 >
                   View More Schemes 
                 </button>
@@ -487,18 +473,24 @@ const GovernmentSchemesPortal = () => {
             </div>
           )}
 
-        
-
           {/* No Results */}
           {filteredSchemes.length === 0 && (
-            <div className="text-center py-12 bg-white rounded-lg">
-              <div className="text-4xl mb-4">🔍</div>
-              <h3 className="text-lg font-medium text-gray-900 mb-2">No schemes found</h3>
-              <p className="text-gray-600">Try adjusting your search criteria or filters</p>
+            <div className="hero bg-base-100 rounded-lg py-12">
+              <div className="hero-content text-center">
+                <div>
+                  <div className="text-4xl mb-4">🔍</div>
+                  <h3 className="text-lg font-medium mb-2">No schemes found</h3>
+                  <p className="opacity-70">Try adjusting your search criteria or filters</p>
+                </div>
+              </div>
             </div>
           )}
         </main>
       </div>
+
+      {/* Floating Animated Elements with theme colors */}
+      <div className="absolute -top-10 -right-10 w-40 h-40 bg-primary/10 rounded-full blur-2xl animate-pulse" />
+      <div className="absolute -bottom-10 -left-10 w-32 h-32 bg-secondary/10 rounded-full blur-xl animate-pulse delay-1000" />
     </div>
   );
 };
