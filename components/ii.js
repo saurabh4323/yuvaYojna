@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { 
   Search, 
   Building, 
@@ -34,7 +34,17 @@ export default function SchemeDetailsPage() {
   const [searchTerm, setSearchTerm] = useState('');
   const [activeTab, setActiveTab] = useState('all');
   const [selectedState, setSelectedState] = useState('all');
+  const [mounted, setMounted] = useState(false);
   const { t } = useTranslation();
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  // Don't render until mounted to avoid hydration issues
+  if (!mounted) {
+    return null;
+  }
 
   const schemes = [
     {
@@ -355,171 +365,277 @@ export default function SchemeDetailsPage() {
   const states = ['all', ...new Set(schemes.filter(scheme => scheme.type === 'State').map(scheme => scheme.location))];
 
   return (
-  <div data-theme={theme} className="min-h-screen bg-gray-50">
-    {/* Header */}
-    <div className="bg-white shadow-sm border-b">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        {/* Search Bar */}
-        <div className="mb-6">
-          <div className="relative max-w-4xl mx-auto">
-            <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
-            <input
-              type="text"
-              placeholder='For an exact match, put the words in quotes. For example: "Scheme Name"'
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-12 pr-4 py-4 text-base border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
-            />
+    <>
+      <style jsx>{`
+        .scheme-container[data-theme="${theme}"] {
+          background: hsl(var(--b1));
+          color: hsl(var(--bc));
+          min-height: 100vh;
+        }
+        .scheme-container[data-theme="${theme}"] .bg-white {
+          background: hsl(var(--b2)) !important;
+        }
+        .scheme-container[data-theme="${theme}"] .bg-gray-50 {
+          background: hsl(var(--b1)) !important;
+        }
+        .scheme-container[data-theme="${theme}"] .text-gray-900 {
+          color: hsl(var(--bc)) !important;
+        }
+        .scheme-container[data-theme="${theme}"] .text-gray-700 {
+          color: hsl(var(--bc) / 0.8) !important;
+        }
+        .scheme-container[data-theme="${theme}"] .text-gray-600 {
+          color: hsl(var(--bc) / 0.7) !important;
+        }
+        .scheme-container[data-theme="${theme}"] .text-gray-500 {
+          color: hsl(var(--bc) / 0.6) !important;
+        }
+        .scheme-container[data-theme="${theme}"] .text-gray-400 {
+          color: hsl(var(--bc) / 0.5) !important;
+        }
+        .scheme-container[data-theme="${theme}"] .border-gray-300 {
+          border-color: hsl(var(--bc) / 0.2) !important;
+        }
+        .scheme-container[data-theme="${theme}"] .border-gray-200 {
+          border-color: hsl(var(--bc) / 0.15) !important;
+        }
+        .scheme-container[data-theme="${theme}"] .bg-gray-100 {
+          background: hsl(var(--n) / 0.1) !important;
+        }
+        .scheme-container[data-theme="${theme}"] .bg-gray-50 {
+          background: hsl(var(--n) / 0.05) !important;
+        }
+        .scheme-container[data-theme="${theme}"] .shadow-sm {
+          box-shadow: 0 1px 2px 0 hsl(var(--bc) / 0.05) !important;
+        }
+        .scheme-container[data-theme="${theme}"] .shadow-md {
+          box-shadow: 0 4px 6px -1px hsl(var(--bc) / 0.1), 0 2px 4px -1px hsl(var(--bc) / 0.06) !important;
+        }
+        .scheme-container[data-theme="${theme}"] .hover\\:shadow-md:hover {
+          box-shadow: 0 4px 6px -1px hsl(var(--bc) / 0.1), 0 2px 4px -1px hsl(var(--bc) / 0.06) !important;
+        }
+        .scheme-container[data-theme="${theme}"] .hover\\:border-gray-300:hover {
+          border-color: hsl(var(--bc) / 0.2) !important;
+        }
+        .scheme-container[data-theme="${theme}"] .focus\\:ring-blue-500:focus {
+          --tw-ring-color: hsl(var(--p)) !important;
+        }
+        .scheme-container[data-theme="${theme}"] .focus\\:border-blue-500:focus {
+          border-color: hsl(var(--p)) !important;
+        }
+        .scheme-container[data-theme="${theme}"] .bg-blue-100 {
+          background: hsl(var(--p) / 0.1) !important;
+        }
+        .scheme-container[data-theme="${theme}"] .text-blue-800 {
+          color: hsl(var(--pc)) !important;
+        }
+        .scheme-container[data-theme="${theme}"] .border-blue-200 {
+          border-color: hsl(var(--p) / 0.2) !important;
+        }
+        .scheme-container[data-theme="${theme}"] .bg-green-100 {
+          background: hsl(var(--su) / 0.1) !important;
+        }
+        .scheme-container[data-theme="${theme}"] .text-green-800 {
+          color: hsl(var(--suc)) !important;
+        }
+        .scheme-container[data-theme="${theme}"] .border-green-200 {
+          border-color: hsl(var(--su) / 0.2) !important;
+        }
+        .scheme-container[data-theme="${theme}"] .bg-purple-600 {
+          background: hsl(var(--s)) !important;
+        }
+        .scheme-container[data-theme="${theme}"] .hover\\:bg-purple-700:hover {
+          background: hsl(var(--s) / 0.8) !important;
+        }
+        .scheme-container[data-theme="${theme}"] .focus\\:ring-purple-500:focus {
+          --tw-ring-color: hsl(var(--s)) !important;
+        }
+        .scheme-container[data-theme="${theme}"] .bg-blue-500 {
+          background: hsl(var(--p)) !important;
+        }
+        .scheme-container[data-theme="${theme}"] .hover\\:bg-blue-600:hover {
+          background: hsl(var(--p) / 0.8) !important;
+        }
+        .scheme-container[data-theme="${theme}"] .hover\\:bg-gray-100:hover {
+          background: hsl(var(--n) / 0.1) !important;
+        }
+        .scheme-container[data-theme="${theme}"] .hover\\:bg-gray-50:hover {
+          background: hsl(var(--n) / 0.05) !important;
+        }
+        .scheme-container[data-theme="${theme}"] .hover\\:text-gray-900:hover {
+          color: hsl(var(--bc)) !important;
+        }
+      `}</style>
+      
+      <div className="scheme-container" data-theme={theme}>
+        {/* Header */}
+        <div className="bg-white shadow-sm border-b">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            {/* Search Bar */}
+            <div className="mb-6">
+              <div className="relative max-w-4xl mx-auto">
+                <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+                <input
+                  type="text"
+                  placeholder='For an exact match, put the words in quotes. For example: "Scheme Name"'
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  className="w-full pl-12 pr-4 py-4 text-base border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                />
+              </div>
+            </div>
+
+            {/* Navigation Tabs and State Filter */}
+            <div className="flex flex-col lg:flex-row gap-6 items-start lg:items-center justify-center">
+              {/* Tab Navigation */}
+              <div className="inline-flex items-center bg-gray-100 rounded-lg p-1">
+                <button
+                  onClick={() => setActiveTab('all')}
+                  className={`px-6 py-2.5 rounded-md text-sm font-medium transition-all duration-200 ${
+                    activeTab === 'all' 
+                      ? 'bg-white text-gray-900 shadow-sm' 
+                      : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'
+                  }`}
+                >
+                  All Schemes
+                </button>
+                <button
+                  onClick={() => setActiveTab('state')}
+                  className={`px-6 py-2.5 rounded-md text-sm font-medium transition-all duration-200 ${
+                    activeTab === 'state' 
+                      ? 'bg-white text-gray-900 shadow-sm' 
+                      : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'
+                  }`}
+                >
+                  State Schemes
+                </button>
+                <button
+                  onClick={() => setActiveTab('central')}
+                  className={`px-6 py-2.5 rounded-md text-sm font-medium transition-all duration-200 ${
+                    activeTab === 'central' 
+                      ? 'bg-white text-gray-900 shadow-sm' 
+                      : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'
+                  }`}
+                >
+                  Central Schemes
+                </button>
+              </div>
+
+              {/* State Filter Dropdown */}
+              {activeTab === 'state' && (
+                <div className="flex items-center gap-3">
+                  <label className="text-sm font-medium text-gray-700 whitespace-nowrap">
+                    Filter by State:
+                  </label>
+                  <select
+                    value={selectedState}
+                    onChange={(e) => setSelectedState(e.target.value)}
+                    className="min-w-[150px] px-3 py-2 text-sm border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white"
+                  >
+                    <option value="all">All States</option>
+                    <option value="Karnataka">Karnataka</option>
+                    <option value="Tamil Nadu">Tamil Nadu</option>
+                    <option value="Maharashtra">Maharashtra</option>
+                    <option value="Gujarat">Gujarat</option>
+                    <option value="Rajasthan">Rajasthan</option>
+                    <option value="West Bengal">West Bengal</option>
+                    <option value="Kerala">Kerala</option>
+                    <option value="Punjab">Punjab</option>
+                  </select>
+                </div>
+              )}
+            </div>
           </div>
         </div>
 
-        {/* Navigation Tabs and State Filter */}
-        <div className="flex flex-col lg:flex-row gap-6 items-start lg:items-center justify-center">
-          {/* Tab Navigation */}
-          <div className="inline-flex items-center bg-gray-100 rounded-lg p-1">
-            <button
-              onClick={() => setActiveTab('all')}
-              className={`px-6 py-2.5 rounded-md text-sm font-medium transition-all duration-200 ${
-                activeTab === 'all' 
-                  ? 'bg-white text-gray-900 shadow-sm' 
-                  : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'
-              }`}
-            >
-              All Schemes
-            </button>
-            <button
-              onClick={() => setActiveTab('state')}
-              className={`px-6 py-2.5 rounded-md text-sm font-medium transition-all duration-200 ${
-                activeTab === 'state' 
-                  ? 'bg-white text-gray-900 shadow-sm' 
-                  : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'
-              }`}
-            >
-              State Schemes
-            </button>
-            <button
-              onClick={() => setActiveTab('central')}
-              className={`px-6 py-2.5 rounded-md text-sm font-medium transition-all duration-200 ${
-                activeTab === 'central' 
-                  ? 'bg-white text-gray-900 shadow-sm' 
-                  : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'
-              }`}
-            >
-              Central Schemes
-            </button>
+        {/* Schemes List */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <div className="space-y-6">
+            {filteredSchemes.map((scheme) => (
+              <div 
+                key={scheme.id} 
+                className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md hover:border-gray-300 transition-all duration-200"
+              >
+                {/* Scheme Title */}
+                <h2 className="text-xl font-bold text-gray-900 mb-4 leading-tight">
+                  {scheme.title}
+                </h2>
+
+                {/* Metadata Row */}
+                <div className="flex flex-wrap items-center gap-4 mb-4 text-sm text-gray-600">
+                  <div className="flex items-center gap-2">
+                    <Building className="w-4 h-4 flex-shrink-0" />
+                    <span className="truncate">{scheme.ministry}</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <MapPin className="w-4 h-4 flex-shrink-0" />
+                    <span>{scheme.location}</span>
+                  </div>
+                  <span className={`px-3 py-1 rounded-full text-xs font-medium ${
+                    scheme.type === 'Central' 
+                      ? 'bg-blue-100 text-blue-800 border border-blue-200' 
+                      : 'bg-green-100 text-green-800 border border-green-200'
+                  }`}>
+                    {scheme.type}
+                  </span>
+                </div>
+
+                {/* Description */}
+                <p className="text-gray-700 mb-5 leading-relaxed">
+                  {scheme.description}
+                </p>
+
+                {/* Tags */}
+                <div className="flex flex-wrap gap-2 mb-6">
+                  {scheme.tags.map((tag, index) => (
+                    <span
+                      key={index}
+                      className="px-3 py-1.5 bg-gray-50 border border-gray-200 rounded-full text-xs text-gray-700 hover:bg-gray-100 transition-colors duration-200"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                {/* Action Buttons */}
+                <div className="flex flex-wrap gap-3">
+                  <a 
+                    href={scheme.source} 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-6 py-3 bg-purple-600 text-white rounded-lg hover:bg-purple-700 focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 transition-all duration-200 font-medium text-sm"
+                  >
+                    <Eye className="w-4 h-4" />
+                    View Details
+                    <ExternalLink className="w-4 h-4" />
+                  </a>
+                  
+                  <button 
+                    onClick={() => speak(scheme.description)}
+                    className="inline-flex items-center gap-2 px-6 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all duration-200 font-medium text-sm"
+                  >
+                    <Volume2 className="w-4 h-4" />
+                    Read Aloud
+                  </button>
+                </div>
+              </div>
+            ))}
           </div>
 
-          {/* State Filter Dropdown */}
-          {activeTab === 'state' && (
-            <div className="flex items-center gap-3">
-              <label className="text-sm font-medium text-gray-700 whitespace-nowrap">
-                Filter by State:
-              </label>
-              <select
-                value={selectedState}
-                onChange={(e) => setSelectedState(e.target.value)}
-                className="min-w-[150px] px-3 py-2 text-sm border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white"
-              >
-                <option value="all">All States</option>
-                <option value="Andhra Pradesh">Andhra Pradesh</option>
-                <option value="Karnataka">Karnataka</option>
-                <option value="Maharashtra">Maharashtra</option>
-                <option value="Tamil Nadu">Tamil Nadu</option>
-                <option value="Uttar Pradesh">Uttar Pradesh</option>
-              </select>
+          {/* No Results */}
+          {filteredSchemes.length === 0 && (
+            <div className="text-center py-16">
+              <div className="w-24 h-24 mx-auto mb-6 bg-gray-100 rounded-full flex items-center justify-center">
+                <Search className="w-12 h-12 text-gray-400" />
+              </div>
+              <h3 className="text-xl font-semibold text-gray-600 mb-3">No schemes found</h3>
+              <p className="text-gray-500 max-w-md mx-auto">
+                Try adjusting your search terms or filters to find relevant schemes
+              </p>
             </div>
           )}
         </div>
       </div>
-    </div>
-
-    {/* Schemes List */}
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div className="space-y-6">
-        {filteredSchemes.map((scheme) => (
-          <div 
-            key={scheme.id} 
-            className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md hover:border-gray-300 transition-all duration-200"
-          >
-            {/* Scheme Title */}
-            <h2 className="text-xl font-bold text-gray-900 mb-4 leading-tight">
-              {scheme.title}
-            </h2>
-
-            {/* Metadata Row */}
-            <div className="flex flex-wrap items-center gap-4 mb-4 text-sm text-gray-600">
-              <div className="flex items-center gap-2">
-                <Building className="w-4 h-4 flex-shrink-0" />
-                <span className="truncate">{scheme.ministry}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <MapPin className="w-4 h-4 flex-shrink-0" />
-                <span>{scheme.location}</span>
-              </div>
-              <span className={`px-3 py-1 rounded-full text-xs font-medium ${
-                scheme.type === 'Central' 
-                  ? 'bg-blue-100 text-blue-800 border border-blue-200' 
-                  : 'bg-green-100 text-green-800 border border-green-200'
-              }`}>
-                {scheme.type}
-              </span>
-            </div>
-
-            {/* Description */}
-            <p className="text-gray-700 mb-5 leading-relaxed">
-              {scheme.description}
-            </p>
-
-            {/* Tags */}
-            <div className="flex flex-wrap gap-2 mb-6">
-              {scheme.tags.map((tag, index) => (
-                <span
-                  key={index}
-                  className="px-3 py-1.5 bg-gray-50 border border-gray-200 rounded-full text-xs text-gray-700 hover:bg-gray-100 transition-colors duration-200"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-
-            {/* Action Buttons */}
-            <div className="flex flex-wrap gap-3">
-              <a 
-                href={scheme.source} 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-purple-600 text-white rounded-lg hover:bg-purple-700 focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 transition-all duration-200 font-medium text-sm"
-              >
-                <Eye className="w-4 h-4" />
-                View Details
-                <ExternalLink className="w-4 h-4" />
-              </a>
-              
-              <button 
-                onClick={() => speak(scheme.description)}
-                className="inline-flex items-center gap-2 px-6 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all duration-200 font-medium text-sm"
-              >
-                <Volume2 className="w-4 h-4" />
-                Read Aloud
-              </button>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* No Results */}
-      {filteredSchemes.length === 0 && (
-        <div className="text-center py-16">
-          <div className="w-24 h-24 mx-auto mb-6 bg-gray-100 rounded-full flex items-center justify-center">
-            <Search className="w-12 h-12 text-gray-400" />
-          </div>
-          <h3 className="text-xl font-semibold text-gray-600 mb-3">No schemes found</h3>
-          <p className="text-gray-500 max-w-md mx-auto">
-            Try adjusting your search terms or filters to find relevant schemes
-          </p>
-        </div>
-      )}
-    </div>
-  </div>
-);
+    </>
+  );
 }
