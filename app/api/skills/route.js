@@ -4,33 +4,29 @@ import { NextResponse } from "next/server";
 export async function POST(request) {
   try {
     await connectdb();
-    
+
     const body = await request.json();
-    
-    const { fullName, email, phone, skills, workExperience } = body;
-    
-    if (!fullName || !email || !phone || !skills || !workExperience) {
-      return NextResponse.json(
-        { error: 'Missing required fields' },
-        { status: 400 }
-      );
-    }
+    console.log('Received profile data:', body);
 
+    // Flatten personalInfo
+    const profileData = {
+      fullName: body.personalInfo?.fullName,
+      email: body.personalInfo?.email,
+      phone: body.personalInfo?.phone,
+      address: body.personalInfo?.address,
+      photo: body.personalInfo?.photo || null,
 
-    const existingUser = await UserProfile.findOne({ email });
-    if (existingUser) {
-      return NextResponse.json(
-        { error: 'User with this email already exists' },
-        { status: 409 }
-      );
-    }
+      skills: body.skills || [],
+      workExperience: body.workExperience || [],
+      education: body.education || [],
+      certifications: body.certifications || []
+    };
 
-    // Create new user profile
-    const userProfile = new UserProfile(body);
+    const userProfile = new UserProfile(profileData);
     await userProfile.save();
 
     return NextResponse.json(
-      { 
+      {
         message: 'Profile created successfully',
         profile: userProfile.profileSummary,
         id: userProfile._id
@@ -40,7 +36,7 @@ export async function POST(request) {
 
   } catch (error) {
     console.error('Error creating profile:', error);
-    
+
     if (error.name === 'ValidationError') {
       return NextResponse.json(
         { error: 'Validation error', details: error.errors },
@@ -54,6 +50,7 @@ export async function POST(request) {
     );
   }
 }
+
 
 export async function GET(request) {
   try {

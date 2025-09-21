@@ -126,10 +126,51 @@ const ResumeBuilder = () => {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleFormSubmit = (e) => {
+const handleFormSubmit = async (e) => {
     e.preventDefault();
     if (validateForm()) {
-      setCurrentStep('templates');
+      setIsGenerating(true);
+      
+      try {
+        // Post form data to your API
+        const response = await fetch('/api/skills', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            personalInfo: {
+              fullName: formData.fullName,
+              email: formData.email,
+              phone: formData.phone,
+              address: formData.address,
+              photo: formData.photo
+            },
+            summary: formData.summary,
+            skills: formData.skills.filter(skill => skill.skillName.trim()),
+            workExperience: formData.workExperience.filter(exp => exp.jobTitle.trim() && exp.company.trim()),
+            education: formData.education.filter(edu => edu.degree.trim() && edu.institution.trim()),
+            certifications: formData.certifications.filter(cert => cert.name.trim())
+          })
+        });
+
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
+        const result = await response.json();
+        console.log('Resume data saved successfully:', result);
+        
+        // Move to templates step after successful API call
+        setCurrentStep('templates');
+        
+      } catch (error) {
+        console.error('Error saving resume data:', error);
+        // You can add user-friendly error handling here
+        alert('Failed to save resume data. Please try again.');
+      } finally {
+        setIsGenerating(false);
+      }
     }
   };
 

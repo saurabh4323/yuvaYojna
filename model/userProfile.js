@@ -25,12 +25,12 @@ const skillSchema = new mongoose.Schema({
 const workExperienceSchema = new mongoose.Schema({
   jobTitle: {
     type: String,
-    required: true,
+   
     trim: true
   },
   company: {
     type: String,
-    required: true,
+   
     trim: true
   },
   duration: {
@@ -51,12 +51,12 @@ const workExperienceSchema = new mongoose.Schema({
 const educationSchema = new mongoose.Schema({
   degree: {
     type: String,
-    required: true,
+    
     trim: true
   },
   institution: {
     type: String,
-    required: true,
+   
     trim: true
   },
   graduationYear: {
@@ -74,12 +74,12 @@ const educationSchema = new mongoose.Schema({
 const certificationSchema = new mongoose.Schema({
   name: {
     type: String,
-    required: true,
+  
     trim: true
   },
   issuingOrganization: {
     type: String,
-    required: true,
+  
     trim: true
   },
   dateObtained: {
@@ -129,12 +129,7 @@ const userProfileSchema = new mongoose.Schema({
   // Work Experience array
   workExperience: {
     type: [workExperienceSchema],
-    validate: {
-      validator: function(experience) {
-        return experience.length > 0;
-      },
-      message: 'At least one work experience is required'
-    }
+    default: []
   },
   
   // Education array
