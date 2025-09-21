@@ -31,8 +31,8 @@ export const VoiceControlProvider = ({ children }) => {
     'dashboard': () => navigateToPage('/dashboard', 'dashboard'),
     'skills': () => navigateToPage('/dashboard/skills', 'skills'),
     'jobs': () => navigateToPage('/dashboard/jobs', 'jobs'),
-    'projects': () => navigateToPage('/dashboard/projects', 'projects'),
-    'games': () => navigateToPage('/dashboard/ai-insights', 'games'),
+    'projects': () => navigateToPage('/projects', 'projects'),
+    'test': () => navigateToPage('/test', 'games'),
     'ai insights': () => navigateToPage('/dashboard/ai-insights', 'AI insights'),
     
     // PM Schemes navigation

@@ -101,7 +101,7 @@ const checkAuthStatus = async () => {
     { href: '/community/feed', label: 'Community', icon: Group, voiceCommands: ['jobs', 'job', 'jobs tab', 'job tab'] },
     { href: '/project', label: 'Projects', icon: FolderOpen, voiceCommands: ['projects', 'project', 'projects tab', 'project tab'] },
     { href: '/prepare', label: 'Prepare', icon: BarChart3, voiceCommands: ['games', 'game', 'games tab', 'game tab', 'ai insights'] },
-    { href: '/mentors', label: 'Mentors', icon: School2, voiceCommands: ['games', 'game', 'games tab', 'game tab', 'ai insights'] },
+    { href: '/user/dashboard', label: 'Mentors', icon: School2, voiceCommands: ['games', 'game', 'games tab', 'game tab', 'ai insights'] },
   ];
 
   const voiceCommands = {

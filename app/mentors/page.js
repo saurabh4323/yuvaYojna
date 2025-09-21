@@ -33,7 +33,7 @@ export default function MentorsPage() {
   const [selectedMentor, setSelectedMentor] = useState(null);
   const [showContactModal, setShowContactModal] = useState(false);
 
-  // Mock mentors data
+  
   
   
 
