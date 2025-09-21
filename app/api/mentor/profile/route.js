@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
-import connectdb from '../../../config/connectdb';
-import Mentor from '../../../model/mentor';
+import connectdb from '@/config/ConnectDb';
+import Mentor from '@/model/mentor';
 
 // GET - Fetch mentor profile
 export async function GET(request) {
