@@ -11,6 +11,7 @@ import Demo3 from '@/components/Faq';
 import AboutUs from './about/page';
 import { useDaisyTheme } from '@/context/DaisyThemeContext';
 import SchemesPage from '@/components/page';
+import FindSchemesButton from '@/components/FindSchemesButton';
 
 export default function PMInternshipLanding() {
   const { theme } = useDaisyTheme();
@@ -98,8 +99,10 @@ export default function PMInternshipLanding() {
 
       {/* Other Components */}
       <ModernCarousel />
+        <FindSchemesButton></FindSchemesButton>
       <SchemesPage></SchemesPage>
-      <FormPage />
+    
+      {/* <FormPage /> */}
       <Demo3 />
       <AboutUs />
 

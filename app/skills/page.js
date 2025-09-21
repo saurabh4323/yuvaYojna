@@ -4,6 +4,10 @@ import { Edit3, Download, MapPin, Clock, Building2, Users, Calendar, ExternalLin
 import { useDaisyTheme } from '@/context/DaisyThemeContext';
 
 const SkillsDashboard = () => {
+  const [a, setA] = useState(4);
+  const show = () => {
+    setA(a+2);
+  }
   const { theme } = useDaisyTheme();
   const [userSkills, setUserSkills] = useState([]);
   const [matchingInternships, setMatchingInternships] = useState([]);
@@ -24,84 +28,216 @@ const SkillsDashboard = () => {
         { id: 8, name: 'TypeScript', proficiency: 'Advanced', experience: 3 }
       ]);
 
-      setMatchingInternships([
-        {
-          id: 1,
-          title: 'Full Stack Developer Intern',
-          company: 'TechCorp Solutions',
-          logo: '🏢',
-          location: 'Bangalore, India',
-          duration: '6 months',
-          stipend: '₹25,000/month',
-          applicants: 234,
-          deadline: '2024-10-15',
-          matchingSkills: ['React.js', 'Node.js', 'JavaScript'],
-          skillMatch: 85,
-          description: 'Work on cutting-edge web applications using modern technologies.',
-          requirements: ['React.js', 'Node.js', 'JavaScript', 'MongoDB']
-        },
-        {
-          id: 2,
-          title: 'Data Science Intern',
-          company: 'Analytics Hub',
-          logo: '📊',
-          location: 'Mumbai, India',
-          duration: '4 months',
-          stipend: '₹30,000/month',
-          applicants: 156,
-          deadline: '2024-10-20',
-          matchingSkills: ['Python', 'Data Analysis', 'Machine Learning'],
-          skillMatch: 78,
-          description: 'Analyze large datasets and build predictive models.',
-          requirements: ['Python', 'Data Analysis', 'Machine Learning', 'SQL']
-        },
-        {
-          id: 3,
-          title: 'Frontend Developer Intern',
-          company: 'Design Studio Pro',
-          logo: '🎨',
-          location: 'Pune, India',
-          duration: '5 months',
-          stipend: '₹22,000/month',
-          applicants: 189,
-          deadline: '2024-10-25',
-          matchingSkills: ['React.js', 'JavaScript', 'TypeScript'],
-          skillMatch: 92,
-          description: 'Create beautiful and responsive user interfaces.',
-          requirements: ['React.js', 'JavaScript', 'TypeScript', 'CSS3']
-        },
-        {
-          id: 4,
-          title: 'Backend Developer Intern',
-          company: 'CloudTech Systems',
-          logo: '☁️',
-          location: 'Hyderabad, India',
-          duration: '6 months',
-          stipend: '₹28,000/month',
-          applicants: 201,
-          deadline: '2024-11-01',
-          matchingSkills: ['Node.js', 'Python', 'MongoDB'],
-          skillMatch: 75,
-          description: 'Build scalable backend systems and APIs.',
-          requirements: ['Node.js', 'Python', 'MongoDB', 'AWS']
-        },
-        {
-          id: 5,
-          title: 'Full Stack AI Intern',
-          company: 'AI Innovations Ltd',
-          logo: '🤖',
-          location: 'Delhi, India',
-          duration: '8 months',
-          stipend: '₹35,000/month',
-          applicants: 298,
-          deadline: '2024-11-05',
-          matchingSkills: ['Python', 'React.js', 'Machine Learning'],
-          skillMatch: 88,
-          description: 'Develop AI-powered web applications.',
-          requirements: ['Python', 'React.js', 'Machine Learning', 'TensorFlow']
-        }
-      ]);
-      
+setMatchingInternships([
+  {
+    id: 1,
+    title: 'Scheme of Internship of Students to DRDO Labs/Estts',
+    company: 'DRDO',
+    logo: '🛡',
+    location: 'India (DRDO Labs/Establishments)',
+    duration: '4 weeks to 6 months',
+    stipend: 'Unpaid (only in unclassified areas)',
+    applicants: null,
+    deadline: '2025-12-31',
+    matchingSkills: ['Engineering', 'General Sciences'],
+    skillMatch: 0,
+    description: 'Internship programme for UG/PG students in engineering and sciences, subject to lab approvals and vacancies.',
+    requirements: ['UG/PG in Engineering', 'General Sciences'],
+    link: 'https://www.drdo.gov.in/drdo/index.php/scheme-internship-students'
+  },
+  {
+    id: 2,
+    title: 'Paid Internship Scheme at ITR Chandipur',
+    company: 'DRDO',
+    logo: '🛡',
+    location: 'ITR Chandipur, India',
+    duration: '6 months',
+    stipend: 'Paid (as per scheme)',
+    applicants: null,
+    deadline: '2025-10-4',
+    matchingSkills: ['Engineering', 'Sciences'],
+    skillMatch: 0,
+    description: 'Paid internship opportunity at ITR Chandipur for students of various disciplines.',
+    requirements: ['UG/PG in Engineering or Sciences'],
+    link: 'https://timesofindia.indiatimes.com/...'
+  },
+  {
+    id: 3,
+    title: 'Internship & Student Project Trainee Schemes',
+    company: 'ISRO',
+    logo: '🚀',
+    location: 'India (ISRO Centres)',
+    duration: 'Internship: up to 45 days; Project trainee: longer',
+    stipend: 'Unpaid',
+    applicants: null,
+    deadline: '2025-12-1',
+    matchingSkills: ['Engineering', 'Science', 'Research'],
+    skillMatch: 0,
+    description: 'ISRO offers internship and project trainee schemes for UG, PG, and PhD students with specific CGPA requirements.',
+    requirements: ['UG/PG/PhD in relevant disciplines'],
+    link: 'https://www.isro.gov.in/InternshipAndProjects.html'
+  },
+  {
+    id: 4,
+    title: 'MCF Student Internships & Projects',
+    company: 'ISRO - Master Control Facility',
+    logo: '🛰',
+    location: 'MCF, India',
+    duration: '15 to 45 days',
+    stipend: 'Unpaid',
+    applicants: null,
+    deadline: '2025-11-3',
+    matchingSkills: ['Engineering', 'Science'],
+    skillMatch: 0,
+    description: 'Short-term internships and projects for UG/PG/PhD students with college permission at ISRO’s Master Control Facility.',
+    requirements: ['UG/PG/PhD in relevant subjects'],
+    link: 'https://www.mcf.gov.in/website/Internship'
+  },
+  {
+    id: 5,
+    title: 'External Student Internship',
+    company: 'ISRO - IIRS',
+    logo: '🛰',
+    location: 'IIRS, Dehradun, India',
+    duration: 'Varies (project-based)',
+    stipend: 'Unpaid',
+    applicants: null,
+    deadline: '2025-10-20',
+    matchingSkills: ['Remote Sensing', 'GIS', 'Science', 'Engineering'],
+    skillMatch: 0,
+    description: 'Project-based internships for engineering and science students at ISRO’s Indian Institute of Remote Sensing.',
+    requirements: ['UG/PG in Science or Engineering'],
+    link: 'https://www.iirs.gov.in/content/external-student-internship'
+  },
+  {
+    id: 6,
+    title: 'Internship Programme',
+    company: 'CSIR - CFTRI',
+    logo: '🥼',
+    location: 'CFTRI, India',
+    duration: '1-2 months',
+    stipend: 'Unpaid',
+    applicants: null,
+    deadline: '2025-12-10',
+    matchingSkills: ['Food Science', 'Technology'],
+    skillMatch: 0,
+    description: 'Short-term internships for UG/PG students in food science and technology at CFTRI.',
+    requirements: ['UG/PG in relevant disciplines'],
+    link: 'https://www.cftri.res.in/internship'
+  },
+  {
+    id: 7,
+    title: 'Internship/Training Programme',
+    company: 'CSIR - NGRI',
+    logo: '🌍',
+    location: 'NGRI, Hyderabad, India',
+    duration: '6-8 weeks',
+    stipend: 'Unpaid',
+    applicants: null,
+    deadline: '2025-11-7',
+    matchingSkills: ['Earth Sciences'],
+    skillMatch: 0,
+    description: 'Internship and training opportunities in Earth Sciences for UG/PG students at NGRI.',
+    requirements: ['UG/PG in Earth Sciences'],
+    link: 'https://www.ngri.res.in/cms/sac.php'
+  },
+  {
+    id: 8,
+    title: 'Student Internship/Project Training',
+    company: 'CSIR - NCL',
+    logo: '⚗',
+    location: 'NCL, Pune, India',
+    duration: '2-12 months',
+    stipend: 'Unpaid',
+    applicants: null,
+    deadline: '2025-9-30',
+    matchingSkills: ['Chemistry', 'Physics', 'Chemical Engineering'],
+    skillMatch: 0,
+    description: 'Internship and project training in chemistry, physics, and chemical engineering at NCL.',
+    requirements: ['UG/PG in relevant subjects'],
+    link: 'https://ncl-intern.ncl.res.in/'
+  },
+  {
+    id: 9,
+    title: 'Digital India Internship Scheme',
+    company: 'MeitY',
+    logo: '💻',
+    location: 'New Delhi / Remote',
+    duration: 'Varies',
+    stipend: 'As per guidelines',
+    applicants: null,
+    deadline: '2025-12-3',
+    matchingSkills: ['IT', 'Electronics', 'Digital Technologies'],
+    skillMatch: 0,
+    description: 'Internship opportunities under the Digital India programme for students in IT and technology domains.',
+    requirements: ['UG/PG in IT, Electronics, or related fields'],
+    link: 'https://www.meity.gov.in/meity-digital-india-internship-scheme-2023/'
+  },
+  {
+    id: 10,
+    title: 'Internships/Training',
+    company: 'Bhabha Atomic Research Centre (BARC)',
+    logo: '☢',
+    location: 'BARC, India',
+    duration: 'Varies',
+    stipend: 'As per scheme',
+    applicants: null,
+    deadline: '2025-10-12',
+    matchingSkills: ['Nuclear Science', 'Engineering'],
+    skillMatch: 0,
+    description: 'Internships and training opportunities in nuclear science, engineering, and technology at BARC.',
+    requirements: ['UG/PG in Science or Engineering'],
+    link: 'https://www.barc.gov.in/careers/'
+  },
+  {
+    id: 11,
+    title: 'Diamond Jubilee Research Interns Awards',
+    company: 'CSIR',
+    logo: '💎',
+    location: 'CSIR Labs, India',
+    duration: 'Varies',
+    stipend: 'Yes',
+    applicants: null,
+    deadline: '2025-12-1',
+    matchingSkills: ['Research', 'Science', 'Technology'],
+    skillMatch: 0,
+    description: 'Research exposure for students through internships at CSIR labs under the Diamond Jubilee Research Interns Awards scheme.',
+    requirements: ['Bachelor’s in Engg/Tech/Architecture/Pharmacy or Master’s in Science'],
+    link: 'https://www.csirhrdg.res.in/Home/Index/1/Default/2700/53'
+  },
+  {
+    id: 12,
+    title: 'ISTRAC Student Internship & Project Trainee',
+    company: 'ISRO - ISTRAC',
+    logo: '📡',
+    location: 'ISTRAC, India',
+    duration: 'Varies',
+    stipend: 'Unpaid',
+    applicants: null,
+    deadline: '2025-11-1',
+    matchingSkills: ['Engineering', 'Tracking Systems'],
+    skillMatch: 0,
+    description: 'Student project trainee scheme at ISRO’s telemetry, tracking, and command centre.',
+    requirements: ['Final-year UG/PG students'],
+    link: 'https://www.egovtschemes.com/istraci/'
+  },
+  {
+    id: 13,
+    title: 'Student Internships & Projects',
+    company: 'ISRO Centres (ISAC, SAC, PRL, etc.)',
+    logo: '🛰',
+    location: 'India (ISRO Centres)',
+    duration: 'Varies',
+    stipend: 'Unpaid',
+    applicants: null,
+    deadline: '2025-11-30',
+    matchingSkills: ['Engineering', 'Space Applications'],
+    skillMatch: 0,
+    description: 'Student internships and projects at ISRO centres including ISAC, SAC, and PRL.',
+    requirements: ['UG/PG/PhD in relevant disciplines'],
+    link: 'https://www.isro.gov.in/Internship.html'
+  }
+]);
       setLoading(false);
     }, 1000);
   }, []);
@@ -203,7 +339,7 @@ const SkillsDashboard = () => {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {matchingInternships.map((internship) => (
+          {matchingInternships.slice(0, a).map((internship) => (
             <div key={internship.id} className="card bg-base-100 shadow-xl hover:shadow-2xl transition-shadow">
               {/* Header */}
               <div className="bg-gradient-to-r from-primary to-secondary text-primary-content p-6 rounded-t-2xl">
@@ -281,7 +417,7 @@ const SkillsDashboard = () => {
                     <Calendar className="w-4 h-4 mr-1" />
                     <span>Deadline: {new Date(internship.deadline).toLocaleDateString()}</span>
                   </div>
-                  <button className="btn btn-primary">
+                  <button className="btn btn-primary" onClick={() => window.open(internship.link, '_blank')}>
                     Apply Now
                     <ExternalLink className="w-4 h-4" />
                   </button>
@@ -291,9 +427,9 @@ const SkillsDashboard = () => {
           ))}
         </div>
 
-        {/* View More Button */}
+      
         <div className="text-center mt-12">
-          <button className="btn btn-primary btn-lg">
+          <button className="btn btn-primary btn-lg" onClick={show }>
             View All Matching Opportunities →
           </button>
         </div>

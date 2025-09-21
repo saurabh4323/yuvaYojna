@@ -18,10 +18,13 @@ import {
   LogIn, 
   Globe, 
   ChevronDown, 
+  School2, 
   Mic, 
   MicOff,
   UserCircle,
-  Users
+  Users,
+  Group,
+ 
 } from 'lucide-react';
 import { useTranslation } from '@/context/TranslationContext';
 import TranslatedText from '@/app/language/page';
@@ -95,9 +98,10 @@ const checkAuthStatus = async () => {
   const navigationLinks = [
     { href: '/dashboard', label: 'Dashboard', icon: Home, voiceCommands: ['dashboard', 'home', 'home tab', 'dashboard tab'] },
     { href: '/skills', label: 'Skills', icon: Brain, voiceCommands: ['skills', 'skill', 'skills tab', 'skill tab'] },
-    { href: '/dashboard/jobs', label: 'Jobs', icon: Briefcase, voiceCommands: ['jobs', 'job', 'jobs tab', 'job tab'] },
-    { href: '/dashboard/projects', label: 'Projects', icon: FolderOpen, voiceCommands: ['projects', 'project', 'projects tab', 'project tab'] },
-    { href: '/dashboard/ai-insights', label: 'Games', icon: BarChart3, voiceCommands: ['games', 'game', 'games tab', 'game tab', 'ai insights'] },
+    { href: '/community/feed', label: 'Community', icon: Group, voiceCommands: ['jobs', 'job', 'jobs tab', 'job tab'] },
+    { href: '/project', label: 'Projects', icon: FolderOpen, voiceCommands: ['projects', 'project', 'projects tab', 'project tab'] },
+    { href: '/prepare', label: 'Prepare', icon: BarChart3, voiceCommands: ['games', 'game', 'games tab', 'game tab', 'ai insights'] },
+    { href: '/mentors', label: 'Mentors', icon: School2, voiceCommands: ['games', 'game', 'games tab', 'game tab', 'ai insights'] },
   ];
 
   const voiceCommands = {
@@ -389,13 +393,13 @@ const checkAuthStatus = async () => {
 
     
       
-      <div className="navbar bg-base-100 shadow-lg border-b border-base-300 h-14">
+      <div className="navbar bg-base-100 shadow-lg border-b border-base-300 h-18">
         <div className="w-full px-2 flex items-center justify-between">
           {/* Logo - Very Compact */}
           <div className="flex-shrink-0">
             <a href="/" className="flex items-center">
               <img
-                className="w-10 h-10"
+                className="w-18 h-17 object-contain"
                 src="/sih.png"
                 alt="YUVA YOJNA Logo"
               />
@@ -405,7 +409,7 @@ const checkAuthStatus = async () => {
           {/* Navigation Links - Ultra Compact */}
           {isAuthenticated && ( 
             <div className="hidden lg:flex flex-1 justify-center max-w-md mx-4">
-              <div className="flex items-center gap-0.5">
+              <div className="flex items-center gap-5">
                 {navigationLinks.map((link) => {
                   const IconComponent = link.icon;
                   return (
@@ -413,7 +417,7 @@ const checkAuthStatus = async () => {
                       key={link.href}
                       href={link.href}
                       className="btn btn-ghost btn-sm h-12 flex flex-col items-center justify-center px-2 text-base-content hover:text-primary transition-colors duration-200 group"
-                      style={{ minWidth: '60px' }}
+                      style={{ minWidth: '70px' }}
                     >
                       <IconComponent className="w-4 h-4 mb-0.5 group-hover:scale-110 transition-transform duration-200" />
                       <span className="text-xs font-medium leading-tight">
@@ -433,12 +437,12 @@ const checkAuthStatus = async () => {
 
               {/* Language Dropdown - Ultra Compact */}
               <div className="dropdown dropdown-end">
-                <div tabIndex={0} role="button" className="btn btn-outline btn-xs h-8 px-2">
-                  <Globe className="w-3 h-3" />
-                  <span className="text-xs">
+                <div tabIndex={0} role="button" className="btn btn-outline btn-xs h-10 px-5">
+                  <Globe className="w-4 h-4" />
+                  <span className="text-sm">
                     {availableLanguages[currentLanguage]?.flag}
                   </span>
-                  <ChevronDown className="w-2 h-2" />
+                  <ChevronDown className="w-3 h-3" />
                 </div>
                 <ul tabIndex={0} className="dropdown-content z-50 menu p-2 shadow-xl bg-base-100 rounded-box w-52 max-h-64 overflow-y-auto border border-base-300">
                   <li className="menu-title">
@@ -465,7 +469,7 @@ const checkAuthStatus = async () => {
 
               {isAuthenticated ? (
                 <div className="dropdown dropdown-end">
-                  <div tabIndex={0} role="button" className="btn btn-outline btn-xs h-8 px-2">
+                  <div tabIndex={0} role="button" className="btn btn-outline btn-xs h-10 px-5">
                     {(session?.user?.image || userProfile?.picture || userProfile?.image) ? (
                       <div className="avatar">
                         <div className="w-5 h-5 rounded-full">
@@ -483,7 +487,7 @@ const checkAuthStatus = async () => {
                         </div>
                       </div>
                     ) : (
-                      <UserCircle className="w-5 h-5 text-primary" />
+                      <UserCircle className="w-10 h-10 text-primary" />
                     )}
                   </div>
                   <ul tabIndex={0} className="dropdown-content z-50 menu p-2 shadow-xl bg-base-100 rounded-box w-52 border border-base-300">
