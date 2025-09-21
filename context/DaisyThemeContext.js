@@ -20,22 +20,22 @@ export const DaisyThemeProvider = ({ children }) => {
   const [theme, setTheme] = useState('light');
   const [mounted, setMounted] = useState(false);
 
+  // COMPLETE list of DaisyUI themes
   const themes = [
     "light", "dark", "cupcake", "bumblebee", "emerald", "corporate",
     "synthwave", "retro", "cyberpunk", "valentine", "halloween", "garden",
     "forest", "aqua", "lofi", "pastel", "fantasy", "wireframe", "black",
     "luxury", "dracula", "cmyk", "autumn", "business", "acid", "lemonade",
-    "night", "coffee", "winter"
+    "night", "coffee", "winter", "dim", "nord", "sunset"
   ];
 
   useEffect(() => {
-    // Check if there's a saved theme in localStorage
+    // Initialize theme
     const savedTheme = localStorage.getItem('daisyui-theme');
     if (savedTheme && themes.includes(savedTheme)) {
       setTheme(savedTheme);
     } else {
-      // Check system preference
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
       const defaultTheme = prefersDark ? 'dark' : 'light';
       setTheme(defaultTheme);
     }
@@ -44,30 +44,66 @@ export const DaisyThemeProvider = ({ children }) => {
 
   useEffect(() => {
     if (mounted) {
-      // Apply theme to document
+      console.log('🎨 Applying theme:', theme);
+      
+      // CRITICAL: Apply theme to HTML element (DaisyUI requirement)
       document.documentElement.setAttribute('data-theme', theme);
       
-      // Also update the body class for additional styling if needed
-      document.body.className = document.body.className.replace(/theme-\w+/g, '');
+      // Also apply to body as backup
+      document.body.setAttribute('data-theme', theme);
+      
+      // Remove any conflicting classes
+      document.body.className = document.body.className
+        .replace(/theme-\w+/g, '')
+        .replace(/data-theme-\w+/g, '');
+      
+      // Add theme class
       document.body.classList.add(`theme-${theme}`);
+      
+      // FORCE browser to recalculate styles
+      const htmlElement = document.documentElement;
+      const originalDisplay = htmlElement.style.display;
+      htmlElement.style.display = 'none';
+      htmlElement.offsetHeight; // Trigger reflow
+      htmlElement.style.display = originalDisplay;
       
       // Save to localStorage
       localStorage.setItem('daisyui-theme', theme);
       
-      // Dispatch custom event for other components that might need to know about theme changes
-      window.dispatchEvent(new CustomEvent('themeChanged', { detail: theme }));
+      // Dispatch theme change event
+      window.dispatchEvent(new CustomEvent('themeChanged', { 
+        detail: { theme, timestamp: Date.now() }
+      }));
+      
+      // Debug logging
+      console.log('✅ Theme applied:', {
+        theme,
+        htmlDataTheme: document.documentElement.getAttribute('data-theme'),
+        bodyDataTheme: document.body.getAttribute('data-theme'),
+        computedBg: window.getComputedStyle(document.documentElement).backgroundColor,
+        timestamp: new Date().toLocaleTimeString()
+      });
+
+      // Additional force update for stubborn themes
+      setTimeout(() => {
+        document.documentElement.setAttribute('data-theme', theme);
+        document.body.setAttribute('data-theme', theme);
+      }, 100);
     }
   }, [theme, mounted]);
 
   const changeTheme = (newTheme) => {
+    console.log('🔄 Changing theme from', theme, 'to', newTheme);
     if (themes.includes(newTheme)) {
       setTheme(newTheme);
+    } else {
+      console.error('❌ Invalid theme:', newTheme, 'Available:', themes);
     }
   };
 
   // Prevent hydration mismatch
   if (!mounted) {
-    return <>{children}</>;
+    return <div style={{ visibility: 'hidden' }}>{children}</div>;
   }
 
   return (

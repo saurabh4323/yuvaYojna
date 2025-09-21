@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { ChevronDown } from "lucide-react";
+import { useDaisyTheme } from '@/context/DaisyThemeContext';
 
 const faqs = [
   {
@@ -25,6 +26,7 @@ const faqs = [
 ];
 
 export default function YuvaYojgarFAQ() {
+  const { theme } = useDaisyTheme();
   const [openIndex, setOpenIndex] = useState(null);
 
   const toggleFAQ = (index) => {
@@ -32,7 +34,7 @@ export default function YuvaYojgarFAQ() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-base-100 flex items-center justify-center p-4" data-theme={theme}>
       <div className="max-w-7xl w-full grid lg:grid-cols-2 gap-16 items-center">
         
         {/* Left Illustration */}
@@ -43,10 +45,10 @@ export default function YuvaYojgarFAQ() {
         {/* Right FAQ Section */}
         <div className="space-y-6">
           <div className="mb-8">
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-800 mb-4 leading-tight">
+            <h1 className="text-4xl md:text-5xl font-bold text-base-content mb-4 leading-tight">
               FAQs - Helping You Step{" "}
-              <span className="text-blue-600">Closer </span> to{" "}
-              <span className="text-green-500">Opportunities</span>
+              <span className="text-primary">Closer </span> to{" "}
+              <span className="text-secondary">Opportunities</span>
             </h1>
           </div>
 
@@ -57,8 +59,8 @@ export default function YuvaYojgarFAQ() {
                   className={`
                     flex items-center justify-between p-6 rounded-2xl cursor-pointer transition-all duration-300 hover:shadow-lg
                     ${index % 2 === 0 
-                      ? 'bg-gradient-to-r from-green-400 to-green-500 text-white hover:from-green-500 hover:to-green-600' 
-                      : 'bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-600 hover:to-blue-700'
+                      ? 'bg-primary text-primary-content hover:bg-primary/90' 
+                      : 'bg-secondary text-secondary-content hover:bg-secondary/90'
                     }
                     ${openIndex === index ? 'shadow-xl' : 'shadow-md'}
                   `}
@@ -76,8 +78,8 @@ export default function YuvaYojgarFAQ() {
                   transition-all duration-300 ease-in-out overflow-hidden
                   ${openIndex === index ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}
                 `}>
-                  <div className="p-6 bg-white border-l-4 border-r-4 border-b-4 rounded-b-2xl border-gray-200 shadow-md">
-                    <p className="text-gray-700 text-base leading-relaxed">
+                  <div className="p-6 bg-base-100 border-l-4 border-r-4 border-b-4 rounded-b-2xl border-base-300 shadow-md">
+                    <p className="text-base-content/80 text-base leading-relaxed">
                       {item.answer}
                     </p>
                   </div>
@@ -87,7 +89,7 @@ export default function YuvaYojgarFAQ() {
           </div>
 
           <div className="pt-8">
-            <button className="px-8 py-4 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 text-lg">
+            <button className="btn btn-primary btn-lg shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
               VIEW MORE
             </button>
           </div>

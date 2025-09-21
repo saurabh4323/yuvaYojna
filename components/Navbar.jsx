@@ -2,6 +2,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { useSession } from "next-auth/react";
 import VoiceControlProvider from '@/context/VoiceControlContext';
+import { useDaisyTheme } from '@/context/DaisyThemeContext';
 import { 
   Menu, 
   X, 
@@ -26,6 +27,7 @@ import { useTranslation } from '@/context/TranslationContext';
 import TranslatedText from '@/app/language/page';
 
 const Navbar = () => {
+  const { theme } = useDaisyTheme();
   const { data: session, status } = useSession();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isLanguageMenuOpen, setIsLanguageMenuOpen] = useState(false);
@@ -365,13 +367,13 @@ const checkAuthStatus = async () => {
   };
 
   return (
-    <>
+    <div data-theme={theme}>
       {(isListening || voiceFeedback) && (
-        <div className="fixed top-0 left-1/2 transform -translate-x-1/2 z-50 bg-green-600 text-white px-4 py-2 rounded-b-lg shadow-lg">
-          <div className="flex items-center space-x-2">
+        <div className="fixed top-0 left-1/2 transform -translate-x-1/2 z-50 bg-success text-success-content px-4 py-2 rounded-b-lg shadow-lg">
+          <div className="flex items-center space-x-1">
             {isListening && (
               <>
-                <div className="w-2 h-2 bg-red-400 rounded-full animate-pulse"></div>
+                <div className="w-2 h-2 bg-error rounded-full animate-pulse"></div>
                 <span className="text-sm">Listening...</span>
               </>
             )}
@@ -385,266 +387,272 @@ const checkAuthStatus = async () => {
         </div>
       )}
 
-      <div className="bg-gradient-to-r from-orange-500 via-white to-green-500 h-1"></div>
+    
       
-      <nav className="bg-white shadow-lg border-b border-green-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between h-20">
-            <div className="flex items-center">
-              <div className="flex-shrink-0">
-                <a href="/" className="flex items-center">
-                  <img
-                    className="w-20 h-20"
-                    src="/sih.png"
-                    alt="YUVA YOJNA Logo"
-                  />
-                </a>
-              </div>
-            </div>
+      <div className="navbar bg-base-100 shadow-lg border-b border-base-300 h-14">
+        <div className="w-full px-2 flex items-center justify-between">
+          {/* Logo - Very Compact */}
+          <div className="flex-shrink-0">
+            <a href="/" className="flex items-center">
+              <img
+                className="w-10 h-10"
+                src="/sih.png"
+                alt="YUVA YOJNA Logo"
+              />
+            </a>
+          </div>
 
-            {isAuthenticated && (
-              <div className="hidden md:flex items-center space-x-8">
+          {/* Navigation Links - Ultra Compact */}
+          {isAuthenticated && ( 
+            <div className="hidden lg:flex flex-1 justify-center max-w-md mx-4">
+              <div className="flex items-center gap-0.5">
                 {navigationLinks.map((link) => {
                   const IconComponent = link.icon;
                   return (
                     <a
                       key={link.href}
                       href={link.href}
-                      className="flex flex-col items-center px-4 py-2 text-gray-600 hover:text-green-600 transition-colors duration-200 group"
+                      className="btn btn-ghost btn-sm h-12 flex flex-col items-center justify-center px-2 text-base-content hover:text-primary transition-colors duration-200 group"
+                      style={{ minWidth: '60px' }}
                     >
-                      <IconComponent className="w-6 h-6 mb-1 group-hover:scale-110 transition-transform duration-200" />
-                      <span className="text-xs font-medium">
+                      <IconComponent className="w-4 h-4 mb-0.5 group-hover:scale-110 transition-transform duration-200" />
+                      <span className="text-xs font-medium leading-tight">
                         <TranslatedText>{link.label}</TranslatedText>
                       </span>
                     </a>
                   );
                 })}
               </div>
-            )}
+            </div>
+          )}
 
-            <div className="hidden md:flex items-center space-x-4">
+          {/* Right Section - Ultra Compact */}
+          <div className="flex-shrink-0 hidden md:flex">
+            <div className="flex items-center gap-1">
               <VoiceControlProvider />
 
-              <div className="relative">
-                <button
-                  onClick={toggleLanguageMenu}
-                  className="flex items-center px-4 py-2 text-gray-600 hover:text-green-600 hover:bg-green-50 rounded-lg transition-all duration-200 border border-gray-200 hover:border-green-300"
-                >
-                  <Globe className="w-5 h-5 mr-2" />
-                  <span className="text-sm font-medium mr-2">
-                    {availableLanguages[currentLanguage]?.flag} {availableLanguages[currentLanguage]?.name}
+              {/* Language Dropdown - Ultra Compact */}
+              <div className="dropdown dropdown-end">
+                <div tabIndex={0} role="button" className="btn btn-outline btn-xs h-8 px-2">
+                  <Globe className="w-3 h-3" />
+                  <span className="text-xs">
+                    {availableLanguages[currentLanguage]?.flag}
                   </span>
-                  <ChevronDown className="w-4 h-4" />
-                </button>
-
-                {isLanguageMenuOpen && (
-                  <div className="absolute right-0 mt-2 w-52 bg-white rounded-xl shadow-xl border border-gray-200 z-50 max-h-64 overflow-y-auto">
-                    <div className="p-3 bg-green-50 text-green-700 text-xs border-b border-green-100">
-                      <Mic className="w-3 h-3 inline mr-1" />
+                  <ChevronDown className="w-2 h-2" />
+                </div>
+                <ul tabIndex={0} className="dropdown-content z-50 menu p-2 shadow-xl bg-base-100 rounded-box w-52 max-h-64 overflow-y-auto border border-base-300">
+                  <li className="menu-title">
+                    <span className="text-primary text-xs flex items-center">
+                      <Mic className="w-3 h-3 mr-1" />
                       Say language name or click to select
-                    </div>
-                    {Object.entries(availableLanguages).map(([code, language]) => (
-                      <button
-                        key={code}
+                    </span>
+                  </li>
+                  {Object.entries(availableLanguages).map(([code, language]) => (
+                    <li key={code}>
+                      <a
                         onClick={() => handleLanguageChange(code)}
-                        className={`w-full px-4 py-3 text-left hover:bg-green-50 transition-colors duration-200 flex items-center ${
-                          currentLanguage === code ? 'bg-green-100 text-green-700' : 'text-gray-700'
+                        className={`${
+                          currentLanguage === code ? 'bg-primary/20 text-primary' : 'text-base-content'
                         }`}
                       >
-                        <span className="mr-3 text-lg">{language.flag}</span>
+                        <span className="text-lg">{language.flag}</span>
                         <span className="text-sm font-medium">{language.name}</span>
-                      </button>
-                    ))}
-                  </div>
-                )}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
               {isAuthenticated ? (
-                <>
-                 <button
-                  onClick={handleProfileClick}
-                  className="flex items-center px-4 py-2 bg-green-50 hover:bg-green-100 rounded-lg transition-all duration-200 border border-green-200 hover:border-green-300"
-                >
-                  {(session?.user?.image || userProfile?.picture || userProfile?.image) ? (
-                    <img
-                      src={session?.user?.image || userProfile?.picture || userProfile?.image}
-                      alt="Profile"
-                      className="w-8 h-8 rounded-full inline-block mr-2 object-cover"
-                      onError={(e) => {
-                        e.target.style.display = 'none';
-                        const fallback = document.createElement('div');
-                        fallback.className = 'w-8 h-8 rounded-full bg-green-100 flex items-center justify-center mr-2';
-                        fallback.innerHTML = '<svg class="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path></svg>';
-                        e.target.parentNode.insertBefore(fallback, e.target);
-                      }}
-                    />
-                  ) : (
-                    <UserCircle className="w-8 h-8 text-green-600 mr-2" />
-                  )}
-                  
-                  <div className="text-left">
-                    <div className="text-sm font-medium text-gray-700">
-                      {session?.user?.name.slice(0, 8) || userProfile?.name || 'Profile'}
-                    </div>
+                <div className="dropdown dropdown-end">
+                  <div tabIndex={0} role="button" className="btn btn-outline btn-xs h-8 px-2">
+                    {(session?.user?.image || userProfile?.picture || userProfile?.image) ? (
+                      <div className="avatar">
+                        <div className="w-5 h-5 rounded-full">
+                          <img
+                            src={session?.user?.image || userProfile?.picture || userProfile?.image}
+                            alt="Profile"
+                            onError={(e) => {
+                              e.target.style.display = 'none';
+                              const fallback = document.createElement('div');
+                              fallback.className = 'w-5 h-5 rounded-full bg-primary/20 flex items-center justify-center';
+                              fallback.innerHTML = '<svg class="w-3 h-3 text-primary" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path></svg>';
+                              e.target.parentNode.insertBefore(fallback, e.target);
+                            }}
+                          />
+                        </div>
+                      </div>
+                    ) : (
+                      <UserCircle className="w-5 h-5 text-primary" />
+                    )}
                   </div>
-                </button>
-               
-
-               
-                </>
+                  <ul tabIndex={0} className="dropdown-content z-50 menu p-2 shadow-xl bg-base-100 rounded-box w-52 border border-base-300">
+                    <li>
+                      <a onClick={handleProfileClick} className="text-base-content">
+                        <UserCircle className="w-4 h-4" />
+                        Profile
+                      </a>
+                    </li>
+                    <li>
+                      <a onClick={handleLogout} className="text-error">
+                        <LogOut className="w-4 h-4" />
+                        Logout
+                      </a>
+                    </li>
+                  </ul>
+                </div>
               ) : (
                 <button
                   onClick={handleLogin}
-                  className="flex items-center px-6 py-3 text-sm font-medium text-white bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 rounded-lg transition-all duration-200 shadow-md hover:shadow-lg"
+                  className="btn btn-primary btn-xs h-8 px-2"
                 >
-                  <Users className="w-4 h-4 mr-2" />
-                  <span><TranslatedText>Register</TranslatedText></span>
+                  <Users className="w-3 h-3" />
+                  <span className="text-xs">Join</span>
                 </button>
               )}
             </div>
+          </div>
 
-            <div className="md:hidden flex items-center space-x-2">
-              <button
-                onClick={toggleMobileMenu}
-                className="inline-flex items-center justify-center p-2 rounded-lg text-gray-600 hover:text-green-600 hover:bg-green-50 focus:outline-none focus:ring-2 focus:ring-green-400"
-              >
-                {isMobileMenuOpen ? (
-                  <X className="w-6 h-6" />
-                ) : (
-                  <Menu className="w-6 h-6" />
-                )}
-              </button>
-            </div>
+          {/* Mobile menu button */}
+          <div className="md:hidden flex-shrink-0">
+            <button
+              onClick={toggleMobileMenu}
+              className="btn btn-square btn-ghost btn-xs h-8 w-8"
+            >
+              {isMobileMenuOpen ? (
+                <X className="w-4 h-4" />
+              ) : (
+                <Menu className="w-4 h-4" />
+              )}
+            </button>
           </div>
         </div>
+      </div>
 
-        {isMobileMenuOpen && (
-          <div className="md:hidden bg-white shadow-lg border-t border-green-100">
-            <div className="px-4 pt-2 pb-3 space-y-3">
-              <div className="mb-4">
-                <VoiceControlProvider />
+      {/* Mobile Menu */}
+      {isMobileMenuOpen && (
+        <div className="md:hidden bg-base-100 shadow-lg border-t border-base-300">
+          <div className="px-4 pt-2 pb-3 space-y-3">
+            <div className="mb-4">
+              <VoiceControlProvider />
+            </div>
+
+            {/* Language Selection Mobile */}
+            <div className="mb-4 p-4 bg-base-200 rounded-xl border border-base-300">
+              <div className="flex items-center mb-3">
+                <Globe className="w-5 h-5 mr-2 text-primary" />
+                <span className="text-sm font-medium text-primary">
+                  <TranslatedText>Select Language</TranslatedText>
+                </span>
               </div>
-
-              <div className="mb-4 p-4 bg-green-50 rounded-xl border border-green-100">
-                <div className="flex items-center mb-3">
-                  <Globe className="w-5 h-5 mr-2 text-green-600" />
-                  <span className="text-sm font-medium text-green-700">
-                    <TranslatedText>Select Language</TranslatedText>
-                  </span>
-                </div>
-                <div className="grid grid-cols-2 gap-2">
-                  {Object.entries(availableLanguages).slice(0, 8).map(([code, language]) => (
+              <div className="grid grid-cols-2 gap-2">
+                {Object.entries(availableLanguages).slice(0, 8).map(([code, language]) => (
+                  <button
+                    key={code}
+                    onClick={() => handleLanguageChange(code)}
+                    className={`btn btn-sm ${
+                      currentLanguage === code 
+                        ? 'btn-primary' 
+                        : 'btn-outline'
+                    }`}
+                  >
+                    <span className="mr-2 text-base">{language.flag}</span>
+                    <span className="font-medium text-xs">{language.name}</span>
+                  </button>
+                ))}
+              </div>
+                
+              {Object.keys(availableLanguages).length > 8 && (
+                <div className="mt-2 max-h-32 overflow-y-auto">
+                  {Object.entries(availableLanguages).slice(8).map(([code, language]) => (
                     <button
                       key={code}
                       onClick={() => handleLanguageChange(code)}
-                      className={`px-3 py-2 text-left rounded-lg text-xs flex items-center ${
+                      className={`btn btn-sm w-full mb-1 ${
                         currentLanguage === code 
-                          ? 'bg-green-200 text-green-800 border border-green-300' 
-                          : 'bg-white text-gray-700 hover:bg-green-50 border border-gray-200'
+                          ? 'btn-primary' 
+                          : 'btn-outline'
                       }`}
                     >
                       <span className="mr-2 text-base">{language.flag}</span>
-                      <span className="font-medium">{language.name}</span>
+                      <span className="font-medium text-xs">{language.name}</span>
                     </button>
                   ))}
                 </div>
-                  
-                {Object.keys(availableLanguages).length > 8 && (
-                  <div className="mt-2 max-h-32 overflow-y-auto">
-                    {Object.entries(availableLanguages).slice(8).map(([code, language]) => (
-                      <button
-                        key={code}
-                        onClick={() => handleLanguageChange(code)}
-                        className={`w-full px-3 py-2 text-left rounded-lg text-xs flex items-center mt-1 ${
-                          currentLanguage === code 
-                            ? 'bg-green-200 text-green-800 border border-green-300' 
-                            : 'bg-white text-gray-700 hover:bg-green-50 border border-gray-200'
-                        }`}
-                      >
-                        <span className="mr-2 text-base">{language.flag}</span>
-                        <span className="font-medium">{language.name}</span>
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              {isAuthenticated ? (
-                <>
-                  {navigationLinks.map((link) => {
-                    const IconComponent = link.icon;
-                    return (
-                      <a
-                        key={link.href}
-                        href={link.href}
-                        className="flex items-center py-4 px-4 text-gray-600 hover:text-green-600 hover:bg-green-50 rounded-lg transition-all duration-200 border border-gray-200 hover:border-green-300"
-                      >
-                        <IconComponent className="w-6 h-6 mr-4" />
-                        <span className="text-sm font-medium">
-                          <TranslatedText>{link.label}</TranslatedText>
-                        </span>
-                      </a>
-                    );
-                  })}
-                  
-                  <button
-                    onClick={handleProfileClick}
-                    className="w-full flex items-center justify-center py-4 px-4 bg-green-50 hover:bg-green-100 rounded-lg border border-green-200 hover:border-green-300 transition-all duration-200"
-                  >
-                    {(session?.user?.image || userProfile?.picture || userProfile?.image) ? (
-                      <img 
-                        src={session?.user?.image || userProfile?.picture || userProfile?.image} 
-                        alt="Profile" 
-                        className="w-8 h-8 rounded-full mr-3 border-2 border-green-300 object-cover"
-                        onError={(e) => {
-                          e.target.style.display = 'none';
-                          const fallback = document.createElement('div');
-                          fallback.className = 'w-8 h-8 rounded-full bg-green-100 flex items-center justify-center mr-3 border-2 border-green-300';
-                          fallback.innerHTML = '<svg class="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path></svg>';
-                          e.target.parentNode.insertBefore(fallback, e.target);
-                        }}
-                      />
-                    ) : (
-                      <UserCircle className="w-8 h-8 text-green-600 mr-3" />
-                    )}
-                    <div className="flex-1 text-left">
-                      <div className="text-sm font-medium text-gray-700">
-                        {session?.user?.name || userProfile?.name || <TranslatedText>Profile</TranslatedText>}
-                      </div>
-                    </div>
-                  </button>
-                  
-                  <button
-                    onClick={handleLogout}
-                    className="w-full flex items-center justify-center py-4 px-4 text-sm font-medium text-red-600 hover:text-white hover:bg-red-500 border border-red-200 hover:border-red-500 rounded-lg transition-all duration-200"
-                  >
-                    <LogOut className="w-5 h-5 mr-2" />
-                    <TranslatedText>Logout</TranslatedText>
-                  </button>
-                </>
-              ) : (
-                <div className="py-4">
-                  <button
-                    onClick={handleLogin}
-                    className="w-full flex items-center justify-center px-4 py-4 text-base font-medium text-white bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 rounded-lg transition-all duration-200 shadow-md"
-                  >
-                    <Users className="w-5 h-5 mr-2" />
-                    <span><TranslatedText>Register to Access Dashboard</TranslatedText></span>
-                  </button>
-                </div>
               )}
             </div>
-          </div>
-        )}
-      </nav>
 
-      {isLanguageMenuOpen && (
-        <div 
-          className="fixed inset-0 z-40" 
-          onClick={() => setIsLanguageMenuOpen(false)}
-        ></div>
+            {isAuthenticated ? (
+              <>
+                {navigationLinks.map((link) => {
+                  const IconComponent = link.icon;
+                  return (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      className="btn btn-outline w-full justify-start"
+                    >
+                      <IconComponent className="w-6 h-6 mr-4" />
+                      <span className="text-sm font-medium">
+                        <TranslatedText>{link.label}</TranslatedText>
+                      </span>
+                    </a>
+                  );
+                })}
+                
+                <button
+                  onClick={handleProfileClick}
+                  className="btn btn-outline w-full justify-start"
+                >
+                  {(session?.user?.image || userProfile?.picture || userProfile?.image) ? (
+                    <div className="avatar">
+                      <div className="w-8 rounded-full">
+                        <img 
+                          src={session?.user?.image || userProfile?.picture || userProfile?.image} 
+                          alt="Profile" 
+                          onError={(e) => {
+                            e.target.style.display = 'none';
+                            const fallback = document.createElement('div');
+                            fallback.className = 'w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center';
+                            fallback.innerHTML = '<svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path></svg>';
+                            e.target.parentNode.insertBefore(fallback, e.target);
+                          }}
+                        />
+                      </div>
+                    </div>
+                  ) : (
+                    <UserCircle className="w-8 h-8 text-primary mr-3" />
+                  )}
+                  <div className="flex-1 text-left">
+                    <div className="text-sm font-medium">
+                      {session?.user?.name || userProfile?.name || <TranslatedText>Profile</TranslatedText>}
+                    </div>
+                  </div>
+                </button>
+                
+                <button
+                  onClick={handleLogout}
+                  className="btn btn-error btn-outline w-full"
+                >
+                  <LogOut className="w-5 h-5 mr-2" />
+                  <TranslatedText>Logout</TranslatedText>
+                </button>
+              </>
+            ) : (
+              <div className="py-4">
+                <button
+                  onClick={handleLogin}
+                  className="btn btn-primary w-full"
+                >
+                  <Users className="w-5 h-5 mr-2" />
+                  <span><TranslatedText>Register to Access Dashboard</TranslatedText></span>
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
       )}
-    </>
+    </div>
   );
 };
 

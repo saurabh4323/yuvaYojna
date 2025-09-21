@@ -126,11 +126,7 @@ const FloatingThemeSelector = () => {
       )}
 
       {/* Debug Info - Remove this in production */}
-      {process.env.NODE_ENV === 'development' && (
-        <div className="fixed bottom-20 right-6 bg-black text-white p-2 rounded text-xs">
-          Open: {isOpen.toString()} | Theme: {theme}
-        </div>
-      )}
+     
 
       <style jsx>{`
         @keyframes slideUpFade {
