@@ -1,8 +1,10 @@
 "use client";
 import React, { useState, useEffect } from 'react';
 import { Edit3, Download, MapPin, Clock, Building2, Users, Calendar, ExternalLink, Star, TrendingUp } from 'lucide-react';
+import { useDaisyTheme } from '@/context/DaisyThemeContext';
 
 const SkillsDashboard = () => {
+  const { theme } = useDaisyTheme();
   const [userSkills, setUserSkills] = useState([]);
   const [matchingInternships, setMatchingInternships] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -104,20 +106,20 @@ const SkillsDashboard = () => {
     }, 1000);
   }, []);
 
-  const getProficiencyColor = (proficiency) => {
+  const getProficiencyBadge = (proficiency) => {
     switch (proficiency) {
-      case 'Expert': return 'bg-green-600 text-white';
-      case 'Advanced': return 'bg-green-500 text-white';
-      case 'Intermediate': return 'bg-yellow-500 text-white';
-      case 'Beginner': return 'bg-blue-500 text-white';
-      default: return 'bg-gray-500 text-white';
+      case 'Expert': return 'badge-success';
+      case 'Advanced': return 'badge-info';
+      case 'Intermediate': return 'badge-warning';
+      case 'Beginner': return 'badge-primary';
+      default: return 'badge-neutral';
     }
   };
 
   const getSkillMatchColor = (match) => {
-    if (match >= 80) return 'text-green-600';
-    if (match >= 60) return 'text-yellow-600';
-    return 'text-red-600';
+    if (match >= 80) return 'text-success';
+    if (match >= 60) return 'text-warning';
+    return 'text-error';
   };
 
   const handleEditSkills = () => {
@@ -132,39 +134,39 @@ const SkillsDashboard = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-green-50 to-emerald-50 flex items-center justify-center">
+      <div className="min-h-screen bg-base-200 flex items-center justify-center" data-theme={theme}>
         <div className="text-center">
-          <div className="w-16 h-16 border-4 border-green-500 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-          <p className="text-green-700 font-medium">Loading your skills dashboard...</p>
+          <span className="loading loading-spinner loading-lg text-primary"></span>
+          <p className="text-base-content font-medium mt-4">Loading your skills dashboard...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 to-emerald-50">
+    <div className="min-h-screen bg-base-200" data-theme={theme}>
       {/* Skills Section */}
-      <div className="bg-gradient-to-r from-green-600 to-emerald-600 text-white">
+      <div className="bg-gradient-to-r from-primary to-secondary text-primary-content">
         <div className="max-w-7xl mx-auto px-6 py-12">
           <div className="flex justify-between items-start mb-8">
             <div>
               <h1 className="text-4xl font-bold mb-2">Your Skills Portfolio</h1>
-              <p className="text-green-100 text-lg">Showcase your expertise and discover opportunities</p>
+              <p className="text-primary-content/80 text-lg">Showcase your expertise and discover opportunities</p>
             </div>
             <div className="flex space-x-4">
               <button
                 onClick={handleEditSkills}
-                className="flex items-center space-x-2 bg-white text-green-600 px-6 py-3 rounded-lg font-medium hover:bg-green-50 transition-colors"
+                className="btn btn-outline btn-primary-content"
               >
                 <Edit3 className="w-5 h-5" />
-                <span>Edit Skills</span>
+                Edit Skills
               </button>
               <button
                 onClick={handleDownloadResume}
-                className="flex items-center space-x-2 bg-green-700 text-white px-6 py-3 rounded-lg font-medium hover:bg-green-800 transition-colors"
+                className="btn btn-secondary"
               >
                 <Download className="w-5 h-5" />
-                <span>Download Resume</span>
+                Download Resume
               </button>
             </div>
           </div>
@@ -172,14 +174,16 @@ const SkillsDashboard = () => {
           {/* Skills Grid */}
           <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
             {userSkills.map((skill) => (
-              <div key={skill.id} className="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20">
-                <h3 className="font-semibold text-white mb-2">{skill.name}</h3>
-                <div className={`inline-block px-3 py-1 rounded-full text-xs font-medium mb-2 ${getProficiencyColor(skill.proficiency)}`}>
-                  {skill.proficiency}
-                </div>
-                <div className="flex items-center text-green-100 text-sm">
-                  <Clock className="w-4 h-4 mr-1" />
-                  {skill.experience}y exp
+              <div key={skill.id} className="card bg-base-100/10 backdrop-blur-sm border border-base-100/20">
+                <div className="card-body p-4">
+                  <h3 className="font-semibold text-primary-content mb-2">{skill.name}</h3>
+                  <div className={`badge ${getProficiencyBadge(skill.proficiency)} badge-sm mb-2`}>
+                    {skill.proficiency}
+                  </div>
+                  <div className="flex items-center text-primary-content/70 text-sm">
+                    <Clock className="w-4 h-4 mr-1" />
+                    {skill.experience}y exp
+                  </div>
                 </div>
               </div>
             ))}
@@ -190,61 +194,63 @@ const SkillsDashboard = () => {
       {/* Internships Section */}
       <div className="max-w-7xl mx-auto px-6 py-12">
         <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-gray-900 mb-4">
+          <h2 className="text-3xl font-bold text-base-content mb-4">
             Internships Matching Your Skills
           </h2>
-          <p className="text-gray-600 text-lg">
+          <p className="text-base-content/70 text-lg">
             Hand-picked opportunities based on your expertise
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {matchingInternships.map((internship) => (
-            <div key={internship.id} className="bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden hover:shadow-xl transition-shadow">
+            <div key={internship.id} className="card bg-base-100 shadow-xl hover:shadow-2xl transition-shadow">
               {/* Header */}
-              <div className="bg-gradient-to-r from-green-500 to-emerald-500 text-white p-6">
+              <div className="bg-gradient-to-r from-primary to-secondary text-primary-content p-6 rounded-t-2xl">
                 <div className="flex items-start justify-between mb-4">
                   <div className="flex items-center space-x-3">
                     <div className="text-3xl">{internship.logo}</div>
                     <div>
                       <h3 className="text-xl font-bold">{internship.title}</h3>
-                      <p className="text-green-100">{internship.company}</p>
+                      <p className="text-primary-content/80">{internship.company}</p>
                     </div>
                   </div>
-                  <div className={`flex items-center space-x-1 ${getSkillMatchColor(internship.skillMatch)}`}>
-                    <Star className="w-5 h-5 fill-current" />
-                    <span className="font-bold text-white">{internship.skillMatch}%</span>
+                  <div className={`flex items-center space-x-1`}>
+                    <div className="rating rating-sm">
+                      <input type="radio" className="mask mask-star-2 bg-warning" />
+                    </div>
+                    <span className="font-bold text-primary-content">{internship.skillMatch}%</span>
                   </div>
                 </div>
                 
-                <p className="text-green-100 mb-4">{internship.description}</p>
+                <p className="text-primary-content/80 mb-4">{internship.description}</p>
                 
                 {/* Matching Skills */}
                 <div className="flex flex-wrap gap-2">
                   {internship.matchingSkills.map((skill, index) => (
-                    <span key={index} className="bg-white/20 px-3 py-1 rounded-full text-sm font-medium">
+                    <div key={index} className="badge badge-outline badge-primary-content">
                       {skill}
-                    </span>
+                    </div>
                   ))}
                 </div>
               </div>
 
               {/* Content */}
-              <div className="p-6">
+              <div className="card-body">
                 <div className="grid grid-cols-2 gap-4 mb-6">
-                  <div className="flex items-center text-gray-600">
+                  <div className="flex items-center text-base-content/70">
                     <MapPin className="w-4 h-4 mr-2" />
                     <span>{internship.location}</span>
                   </div>
-                  <div className="flex items-center text-gray-600">
+                  <div className="flex items-center text-base-content/70">
                     <Clock className="w-4 h-4 mr-2" />
                     <span>{internship.duration}</span>
                   </div>
-                  <div className="flex items-center text-green-600 font-semibold">
+                  <div className="flex items-center text-success font-semibold">
                     <TrendingUp className="w-4 h-4 mr-2" />
                     <span>{internship.stipend}</span>
                   </div>
-                  <div className="flex items-center text-gray-600">
+                  <div className="flex items-center text-base-content/70">
                     <Users className="w-4 h-4 mr-2" />
                     <span>{internship.applicants} applicants</span>
                   </div>
@@ -252,31 +258,31 @@ const SkillsDashboard = () => {
 
                 {/* Requirements */}
                 <div className="mb-6">
-                  <h4 className="font-semibold text-gray-900 mb-3">Required Skills</h4>
+                  <h4 className="font-semibold text-base-content mb-3">Required Skills</h4>
                   <div className="flex flex-wrap gap-2">
                     {internship.requirements.map((req, index) => (
-                      <span 
+                      <div 
                         key={index} 
-                        className={`px-3 py-1 rounded-full text-sm ${
+                        className={`badge ${
                           internship.matchingSkills.includes(req)
-                            ? 'bg-green-100 text-green-700 border border-green-200'
-                            : 'bg-gray-100 text-gray-600'
+                            ? 'badge-success'
+                            : 'badge-neutral badge-outline'
                         }`}
                       >
                         {req}
-                      </span>
+                      </div>
                     ))}
                   </div>
                 </div>
 
                 {/* Footer */}
-                <div className="flex items-center justify-between pt-4 border-t border-gray-200">
-                  <div className="flex items-center text-gray-500 text-sm">
+                <div className="card-actions justify-between items-center pt-4 border-t border-base-300">
+                  <div className="flex items-center text-base-content/60 text-sm">
                     <Calendar className="w-4 h-4 mr-1" />
                     <span>Deadline: {new Date(internship.deadline).toLocaleDateString()}</span>
                   </div>
-                  <button className="flex items-center space-x-2 bg-green-600 text-white px-6 py-2 rounded-lg font-medium hover:bg-green-700 transition-colors">
-                    <span>Apply Now</span>
+                  <button className="btn btn-primary">
+                    Apply Now
                     <ExternalLink className="w-4 h-4" />
                   </button>
                 </div>
@@ -287,11 +293,15 @@ const SkillsDashboard = () => {
 
         {/* View More Button */}
         <div className="text-center mt-12">
-          <button className="bg-green-600 text-white px-8 py-4 rounded-lg font-medium text-lg hover:bg-green-700 transition-colors">
+          <button className="btn btn-primary btn-lg">
             View All Matching Opportunities →
           </button>
         </div>
       </div>
+
+      {/* Floating Animated Elements with theme colors */}
+      <div className="absolute -top-10 -right-10 w-40 h-40 bg-primary/10 rounded-full blur-2xl animate-pulse" />
+      <div className="absolute -bottom-10 -left-10 w-32 h-32 bg-secondary/10 rounded-full blur-xl animate-pulse delay-1000" />
     </div>
   );
 };

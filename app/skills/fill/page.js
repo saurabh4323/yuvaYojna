@@ -1,8 +1,10 @@
 "use client"
 import React, { useState } from 'react';
 import { User, Briefcase, GraduationCap, Award, MapPin, Phone, Mail, Plus, Trash2, Save } from 'lucide-react';
+import { useDaisyTheme } from '@/context/DaisyThemeContext';
 
 const SkillsExperienceForm = () => {
+  const { theme } = useDaisyTheme();
   const [formData, setFormData] = useState({
     // Personal Information
     fullName: '',
@@ -207,400 +209,454 @@ const SkillsExperienceForm = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 to-white">
+    <div className="min-h-screen bg-base-200" data-theme={theme}>
       <form onSubmit={handleSubmit}>
         <div className="max-w-4xl mx-auto px-6 py-8">
           <div className="space-y-8">
             {/* Personal Information */}
-            <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-              <div className="flex items-center space-x-3 mb-6">
-                <User className="w-5 h-5 text-green-600" />
-                <h2 className="text-xl font-semibold text-gray-900">Personal Information</h2>
-              </div>
-              
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Full Name *</label>
-                  <input
-                    type="text"
-                    name="fullName"
-                    value={formData.fullName}
-                    onChange={handleInputChange}
-                    className={`w-full px-4 py-3 text-black border rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-colors ${
-                      errors.fullName ? 'border-red-300 bg-red-50' : 'border-gray-300'
-                    }`}
-                    required
-                  />
-                  {errors.fullName && (
-                    <p className="mt-1 text-sm text-red-600">{errors.fullName}</p>
-                  )}
+            <div className="card bg-base-100 shadow-xl">
+              <div className="card-body">
+                <div className="flex items-center space-x-3 mb-6">
+                  <User className="w-5 h-5 text-primary" />
+                  <h2 className="card-title text-xl">Personal Information</h2>
                 </div>
                 
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Email Address *</label>
-                  <div className="relative">
-                    <Mail className="absolute left-3 top-3 w-5 h-5 text-gray-400" />
-                    <input
-                      type="email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleInputChange}
-                      className={`w-full pl-12 pr-4 py-3 text-black border rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-colors ${
-                        errors.email ? 'border-red-300 bg-red-50' : 'border-gray-300'
-                      }`}
-                      required
-                    />
-                  </div>
-                  {errors.email && (
-                    <p className="mt-1 text-sm text-red-600">{errors.email}</p>
-                  )}
-                </div>
-                
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Phone Number *</label>
-                  <div className="relative">
-                    <Phone className="absolute left-3 top-3 w-5 h-5 text-gray-400" />
-                    <input
-                      type="tel"
-                      name="phone"
-                      value={formData.phone}
-                      onChange={handleInputChange}
-                      className={`w-full pl-12 pr-4 py-3 text-black border rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-colors ${
-                        errors.phone ? 'border-red-300 bg-red-50' : 'border-gray-300'
-                      }`}
-                      required
-                    />
-                  </div>
-                  {errors.phone && (
-                    <p className="mt-1 text-sm text-red-600">{errors.phone}</p>
-                  )}
-                </div>
-                
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Address</label>
-                  <div className="relative">
-                    <MapPin className="absolute left-3 top-3 w-5 h-5 text-gray-400" />
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="form-control">
+                    <label className="label">
+                      <span className="label-text font-medium">Full Name *</span>
+                    </label>
                     <input
                       type="text"
-                      name="address"
-                      value={formData.address}
+                      name="fullName"
+                      value={formData.fullName}
                       onChange={handleInputChange}
-                      className="w-full pl-12 pr-4 py-3 text-black border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-colors"
+                      className={`input input-bordered w-full ${
+                        errors.fullName ? 'input-error' : ''
+                      }`}
+                      required
                     />
+                    {errors.fullName && (
+                      <label className="label">
+                        <span className="label-text-alt text-error">{errors.fullName}</span>
+                      </label>
+                    )}
+                  </div>
+                  
+                  <div className="form-control">
+                    <label className="label">
+                      <span className="label-text font-medium">Email Address *</span>
+                    </label>
+                    <div className="relative">
+                      <Mail className="absolute left-3 top-3 w-5 h-5 text-base-content/40" />
+                      <input
+                        type="email"
+                        name="email"
+                        value={formData.email}
+                        onChange={handleInputChange}
+                        className={`input input-bordered w-full pl-12 ${
+                          errors.email ? 'input-error' : ''
+                        }`}
+                        required
+                      />
+                    </div>
+                    {errors.email && (
+                      <label className="label">
+                        <span className="label-text-alt text-error">{errors.email}</span>
+                      </label>
+                    )}
+                  </div>
+                  
+                  <div className="form-control">
+                    <label className="label">
+                      <span className="label-text font-medium">Phone Number *</span>
+                    </label>
+                    <div className="relative">
+                      <Phone className="absolute left-3 top-3 w-5 h-5 text-base-content/40" />
+                      <input
+                        type="tel"
+                        name="phone"
+                        value={formData.phone}
+                        onChange={handleInputChange}
+                        className={`input input-bordered w-full pl-12 ${
+                          errors.phone ? 'input-error' : ''
+                        }`}
+                        required
+                      />
+                    </div>
+                    {errors.phone && (
+                      <label className="label">
+                        <span className="label-text-alt text-error">{errors.phone}</span>
+                      </label>
+                    )}
+                  </div>
+                  
+                  <div className="form-control">
+                    <label className="label">
+                      <span className="label-text font-medium">Address</span>
+                    </label>
+                    <div className="relative">
+                      <MapPin className="absolute left-3 top-3 w-5 h-5 text-base-content/40" />
+                      <input
+                        type="text"
+                        name="address"
+                        value={formData.address}
+                        onChange={handleInputChange}
+                        className="input input-bordered w-full pl-12"
+                      />
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Skills Section */}
-            <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-              <div className="flex items-center justify-between mb-6">
-                <div className="flex items-center space-x-3">
-                  <Award className="w-5 h-5 text-green-600" />
-                  <h2 className="text-xl font-semibold text-gray-900">Skills</h2>
+            <div className="card bg-base-100 shadow-xl">
+              <div className="card-body">
+                <div className="flex items-center justify-between mb-6">
+                  <div className="flex items-center space-x-3">
+                    <Award className="w-5 h-5 text-primary" />
+                    <h2 className="card-title text-xl">Skills</h2>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => addArrayField('skills', { skillName: '', proficiencyLevel: 'Beginner', yearsOfExperience: '' })}
+                    className="btn btn-primary btn-sm"
+                  >
+                    <Plus className="w-4 h-4" />
+                    Add Skill
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => addArrayField('skills', { skillName: '', proficiencyLevel: 'Beginner', yearsOfExperience: '' })}
-                  className="flex items-center space-x-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
-                >
-                  <Plus className="w-4 h-4" />
-                  <span>Add Skill</span>
-                </button>
+
+                {errors.skills && (
+                  <div className="alert alert-error mb-4">
+                    <span>{errors.skills}</span>
+                  </div>
+                )}
+
+                {formData.skills.map((skill, index) => (
+                  <div key={index} className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4 p-4 bg-base-200 rounded-lg">
+                    <div className="form-control">
+                      <label className="label">
+                        <span className="label-text">Skill Name</span>
+                      </label>
+                      <input
+                        type="text"
+                        value={skill.skillName}
+                        onChange={(e) => handleArrayFieldChange('skills', index, 'skillName', e.target.value)}
+                        className="input input-bordered input-sm"
+                        placeholder="e.g., JavaScript, Data Analysis"
+                      />
+                    </div>
+                    
+                    <div className="form-control">
+                      <label className="label">
+                        <span className="label-text">Proficiency Level</span>
+                      </label>
+                      <select
+                        value={skill.proficiencyLevel}
+                        onChange={(e) => handleArrayFieldChange('skills', index, 'proficiencyLevel', e.target.value)}
+                        className="select select-bordered select-sm"
+                      >
+                        <option value="Beginner">Beginner</option>
+                        <option value="Intermediate">Intermediate</option>
+                        <option value="Advanced">Advanced</option>
+                        <option value="Expert">Expert</option>
+                      </select>
+                    </div>
+                    
+                    <div className="form-control">
+                      <label className="label">
+                        <span className="label-text">Years of Experience</span>
+                      </label>
+                      <input
+                        type="number"
+                        value={skill.yearsOfExperience}
+                        onChange={(e) => handleArrayFieldChange('skills', index, 'yearsOfExperience', e.target.value)}
+                        className="input input-bordered input-sm"
+                        min="0"
+                        step="0.5"
+                      />
+                    </div>
+                    
+                    <div className="flex items-end">
+                      <button
+                        type="button"
+                        onClick={() => removeArrayField('skills', index)}
+                        className="btn btn-error btn-outline btn-sm w-full"
+                        disabled={formData.skills.length === 1}
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
+                ))}
               </div>
-
-              {errors.skills && (
-                <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg">
-                  <p className="text-sm text-red-600">{errors.skills}</p>
-                </div>
-              )}
-
-              {formData.skills.map((skill, index) => (
-                <div key={index} className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4 p-4 bg-gray-50 rounded-lg">
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Skill Name</label>
-                    <input
-                      type="text"
-                      value={skill.skillName}
-                      onChange={(e) => handleArrayFieldChange('skills', index, 'skillName', e.target.value)}
-                      className="w-full px-3 py-2 text-black border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
-                      placeholder="e.g., JavaScript, Data Analysis"
-                    />
-                  </div>
-                  
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Proficiency Level</label>
-                    <select
-                      value={skill.proficiencyLevel}
-                      onChange={(e) => handleArrayFieldChange('skills', index, 'proficiencyLevel', e.target.value)}
-                      className="w-full px-3 py-2 text-black border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
-                    >
-                      <option value="Beginner">Beginner</option>
-                      <option value="Intermediate">Intermediate</option>
-                      <option value="Advanced">Advanced</option>
-                      <option value="Expert">Expert</option>
-                    </select>
-                  </div>
-                  
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Years of Experience</label>
-                    <input
-                      type="number"
-                      value={skill.yearsOfExperience}
-                      onChange={(e) => handleArrayFieldChange('skills', index, 'yearsOfExperience', e.target.value)}
-                      className="w-full px-3 py-2 text-black border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
-                      min="0"
-                      step="0.5"
-                    />
-                  </div>
-                  
-                  <div className="flex items-end">
-                    <button
-                      type="button"
-                      onClick={() => removeArrayField('skills', index)}
-                      className="w-full px-3 py-2 bg-red-100 text-red-600 rounded-lg hover:bg-red-200 transition-colors flex items-center justify-center"
-                      disabled={formData.skills.length === 1}
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
-                  </div>
-                </div>
-              ))}
             </div>
 
             {/* Work Experience */}
-            <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-              <div className="flex items-center justify-between mb-6">
-                <div className="flex items-center space-x-3">
-                  <Briefcase className="w-5 h-5 text-green-600" />
-                  <h2 className="text-xl font-semibold text-gray-900">Work Experience</h2>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => addArrayField('workExperience', { jobTitle: '', company: '', duration: '', description: '', location: '' })}
-                  className="flex items-center space-x-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
-                >
-                  <Plus className="w-4 h-4" />
-                  <span>Add Experience</span>
-                </button>
-              </div>
-
-              {errors.workExperience && (
-                <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg">
-                  <p className="text-sm text-red-600">{errors.workExperience}</p>
-                </div>
-              )}
-
-              {formData.workExperience.map((exp, index) => (
-                <div key={index} className="mb-6 p-4 bg-gray-50 rounded-lg">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">Job Title</label>
-                      <input
-                        type="text"
-                        value={exp.jobTitle}
-                        onChange={(e) => handleArrayFieldChange('workExperience', index, 'jobTitle', e.target.value)}
-                        className="w-full px-3 py-2 text-black border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
-                      />
-                    </div>
-                    
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">Company</label>
-                      <input
-                        type="text"
-                        value={exp.company}
-                        onChange={(e) => handleArrayFieldChange('workExperience', index, 'company', e.target.value)}
-                        className="w-full px-3 py-2 text-black border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
-                      />
-                    </div>
-                    
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">Duration</label>
-                      <input
-                        type="text"
-                        value={exp.duration}
-                        onChange={(e) => handleArrayFieldChange('workExperience', index, 'duration', e.target.value)}
-                        className="w-full px-3 py-2 text-black border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
-                        placeholder="e.g., Jan 2020 - Dec 2022"
-                      />
-                    </div>
-                    
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">Location</label>
-                      <input
-                        type="text"
-                        value={exp.location}
-                        onChange={(e) => handleArrayFieldChange('workExperience', index, 'location', e.target.value)}
-                        className="w-full px-3 py-2 text-black border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
-                      />
-                    </div>
+            <div className="card bg-base-100 shadow-xl">
+              <div className="card-body">
+                <div className="flex items-center justify-between mb-6">
+                  <div className="flex items-center space-x-3">
+                    <Briefcase className="w-5 h-5 text-primary" />
+                    <h2 className="card-title text-xl">Work Experience</h2>
                   </div>
-                  
-                  <div className="mb-4">
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Job Description</label>
-                    <textarea
-                      value={exp.description}
-                      onChange={(e) => handleArrayFieldChange('workExperience', index, 'description', e.target.value)}
-                      rows="3"
-                      className="w-full px-3 py-2 text-black border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
-                      placeholder="Describe your key responsibilities and achievements..."
-                    />
-                  </div>
-                  
                   <button
                     type="button"
-                    onClick={() => removeArrayField('workExperience', index)}
-                    className="px-3 py-2 bg-red-100 text-red-600 rounded-lg hover:bg-red-200 transition-colors flex items-center space-x-2"
-                    disabled={formData.workExperience.length === 1}
+                    onClick={() => addArrayField('workExperience', { jobTitle: '', company: '', duration: '', description: '', location: '' })}
+                    className="btn btn-primary btn-sm"
                   >
-                    <Trash2 className="w-4 h-4" />
-                    <span>Remove</span>
+                    <Plus className="w-4 h-4" />
+                    Add Experience
                   </button>
                 </div>
-              ))}
+
+                {errors.workExperience && (
+                  <div className="alert alert-error mb-4">
+                    <span>{errors.workExperience}</span>
+                  </div>
+                )}
+
+                {formData.workExperience.map((exp, index) => (
+                  <div key={index} className="mb-6 p-4 bg-base-200 rounded-lg">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                      <div className="form-control">
+                        <label className="label">
+                          <span className="label-text">Job Title</span>
+                        </label>
+                        <input
+                          type="text"
+                          value={exp.jobTitle}
+                          onChange={(e) => handleArrayFieldChange('workExperience', index, 'jobTitle', e.target.value)}
+                          className="input input-bordered input-sm"
+                        />
+                      </div>
+                      
+                      <div className="form-control">
+                        <label className="label">
+                          <span className="label-text">Company</span>
+                        </label>
+                        <input
+                          type="text"
+                          value={exp.company}
+                          onChange={(e) => handleArrayFieldChange('workExperience', index, 'company', e.target.value)}
+                          className="input input-bordered input-sm"
+                        />
+                      </div>
+                      
+                      <div className="form-control">
+                        <label className="label">
+                          <span className="label-text">Duration</span>
+                        </label>
+                        <input
+                          type="text"
+                          value={exp.duration}
+                          onChange={(e) => handleArrayFieldChange('workExperience', index, 'duration', e.target.value)}
+                          className="input input-bordered input-sm"
+                          placeholder="e.g., Jan 2020 - Dec 2022"
+                        />
+                      </div>
+                      
+                      <div className="form-control">
+                        <label className="label">
+                          <span className="label-text">Location</span>
+                        </label>
+                        <input
+                          type="text"
+                          value={exp.location}
+                          onChange={(e) => handleArrayFieldChange('workExperience', index, 'location', e.target.value)}
+                          className="input input-bordered input-sm"
+                        />
+                      </div>
+                    </div>
+                    
+                    <div className="form-control mb-4">
+                      <label className="label">
+                        <span className="label-text">Job Description</span>
+                      </label>
+                      <textarea
+                        value={exp.description}
+                        onChange={(e) => handleArrayFieldChange('workExperience', index, 'description', e.target.value)}
+                        rows="3"
+                        className="textarea textarea-bordered"
+                        placeholder="Describe your key responsibilities and achievements..."
+                      />
+                    </div>
+                    
+                    <button
+                      type="button"
+                      onClick={() => removeArrayField('workExperience', index)}
+                      className="btn btn-error btn-outline btn-sm"
+                      disabled={formData.workExperience.length === 1}
+                    >
+                      <Trash2 className="w-4 h-4" />
+                      Remove
+                    </button>
+                  </div>
+                ))}
+              </div>
             </div>
 
             {/* Education */}
-            <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-              <div className="flex items-center justify-between mb-6">
-                <div className="flex items-center space-x-3">
-                  <GraduationCap className="w-5 h-5 text-green-600" />
-                  <h2 className="text-xl font-semibold text-gray-900">Education</h2>
+            <div className="card bg-base-100 shadow-xl">
+              <div className="card-body">
+                <div className="flex items-center justify-between mb-6">
+                  <div className="flex items-center space-x-3">
+                    <GraduationCap className="w-5 h-5 text-primary" />
+                    <h2 className="card-title text-xl">Education</h2>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => addArrayField('education', { degree: '', institution: '', graduationYear: '', grade: '' })}
+                    className="btn btn-primary btn-sm"
+                  >
+                    <Plus className="w-4 h-4" />
+                    Add Education
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => addArrayField('education', { degree: '', institution: '', graduationYear: '', grade: '' })}
-                  className="flex items-center space-x-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
-                >
-                  <Plus className="w-4 h-4" />
-                  <span>Add Education</span>
-                </button>
-              </div>
 
-              {formData.education.map((edu, index) => (
-                <div key={index} className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4 p-4 bg-gray-50 rounded-lg">
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Degree</label>
-                    <input
-                      type="text"
-                      value={edu.degree}
-                      onChange={(e) => handleArrayFieldChange('education', index, 'degree', e.target.value)}
-                      className="w-full px-3 py-2 text-black border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
-                      placeholder="e.g., Bachelor of Science"
-                    />
+                {formData.education.map((edu, index) => (
+                  <div key={index} className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4 p-4 bg-base-200 rounded-lg">
+                    <div className="form-control">
+                      <label className="label">
+                        <span className="label-text">Degree</span>
+                      </label>
+                      <input
+                        type="text"
+                        value={edu.degree}
+                        onChange={(e) => handleArrayFieldChange('education', index, 'degree', e.target.value)}
+                        className="input input-bordered input-sm"
+                        placeholder="e.g., Bachelor of Science"
+                      />
+                    </div>
+                    
+                    <div className="form-control">
+                      <label className="label">
+                        <span className="label-text">Institution</span>
+                      </label>
+                      <input
+                        type="text"
+                        value={edu.institution}
+                        onChange={(e) => handleArrayFieldChange('education', index, 'institution', e.target.value)}
+                        className="input input-bordered input-sm"
+                        placeholder="e.g., University of Technology"
+                      />
+                    </div>
+                    
+                    <div className="form-control">
+                      <label className="label">
+                        <span className="label-text">Graduation Year</span>
+                      </label>
+                      <input
+                        type="number"
+                        value={edu.graduationYear}
+                        onChange={(e) => handleArrayFieldChange('education', index, 'graduationYear', e.target.value)}
+                        className="input input-bordered input-sm"
+                        min="1950"
+                        max={new Date().getFullYear() + 10}
+                      />
+                    </div>
+                    
+                    <div className="form-control">
+                      <label className="label">
+                        <span className="label-text">Grade/GPA</span>
+                      </label>
+                      <input
+                        type="text"
+                        value={edu.grade}
+                        onChange={(e) => handleArrayFieldChange('education', index, 'grade', e.target.value)}
+                        className="input input-bordered input-sm"
+                        placeholder="e.g., 3.8/4.0 or First Class"
+                      />
+                    </div>
+                    
+                    <div className="md:col-span-2 flex justify-end">
+                      <button
+                        type="button"
+                        onClick={() => removeArrayField('education', index)}
+                        className="btn btn-error btn-outline btn-sm"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                        Remove
+                      </button>
+                    </div>
                   </div>
-                  
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Institution</label>
-                    <input
-                      type="text"
-                      value={edu.institution}
-                      onChange={(e) => handleArrayFieldChange('education', index, 'institution', e.target.value)}
-                      className="w-full px-3 py-2 text-black border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
-                      placeholder="e.g., University of Technology"
-                    />
-                  </div>
-                  
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Graduation Year</label>
-                    <input
-                      type="number"
-                      value={edu.graduationYear}
-                      onChange={(e) => handleArrayFieldChange('education', index, 'graduationYear', e.target.value)}
-                      className="w-full px-3 py-2 text-black border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
-                      min="1950"
-                      max={new Date().getFullYear() + 10}
-                    />
-                  </div>
-                  
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Grade/GPA</label>
-                    <input
-                      type="text"
-                      value={edu.grade}
-                      onChange={(e) => handleArrayFieldChange('education', index, 'grade', e.target.value)}
-                      className="w-full px-3 py-2 text-black border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
-                      placeholder="e.g., 3.8/4.0 or First Class"
-                    />
-                  </div>
-                  
-                  <div className="md:col-span-2 flex justify-end">
-                    <button
-                      type="button"
-                      onClick={() => removeArrayField('education', index)}
-                      className="px-3 py-2 bg-red-100 text-red-600 rounded-lg hover:bg-red-200 transition-colors flex items-center space-x-2"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                      <span>Remove</span>
-                    </button>
-                  </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
 
             {/* Certifications */}
-            <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-              <div className="flex items-center justify-between mb-6">
-                <div className="flex items-center space-x-3">
-                  <Award className="w-5 h-5 text-green-600" />
-                  <h2 className="text-xl font-semibold text-gray-900">Certifications</h2>
+            <div className="card bg-base-100 shadow-xl">
+              <div className="card-body">
+                <div className="flex items-center justify-between mb-6">
+                  <div className="flex items-center space-x-3">
+                    <Award className="w-5 h-5 text-primary" />
+                    <h2 className="card-title text-xl">Certifications</h2>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => addArrayField('certifications', { name: '', issuingOrganization: '', dateObtained: '' })}
+                    className="btn btn-primary btn-sm"
+                  >
+                    <Plus className="w-4 h-4" />
+                    Add Certification
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => addArrayField('certifications', { name: '', issuingOrganization: '', dateObtained: '' })}
-                  className="flex items-center space-x-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
-                >
-                  <Plus className="w-4 h-4" />
-                  <span>Add Certification</span>
-                </button>
-              </div>
 
-              {formData.certifications.map((cert, index) => (
-                <div key={index} className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4 p-4 bg-gray-50 rounded-lg">
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Certification Name</label>
-                    <input
-                      type="text"
-                      value={cert.name}
-                      onChange={(e) => handleArrayFieldChange('certifications', index, 'name', e.target.value)}
-                      className="w-full px-3 py-2 text-black border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
-                      placeholder="e.g., AWS Certified Solutions Architect"
-                    />
+                {formData.certifications.map((cert, index) => (
+                  <div key={index} className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4 p-4 bg-base-200 rounded-lg">
+                    <div className="form-control">
+                      <label className="label">
+                        <span className="label-text">Certification Name</span>
+                      </label>
+                      <input
+                        type="text"
+                        value={cert.name}
+                        onChange={(e) => handleArrayFieldChange('certifications', index, 'name', e.target.value)}
+                        className="input input-bordered input-sm"
+                        placeholder="e.g., AWS Certified Solutions Architect"
+                      />
+                    </div>
+                    
+                    <div className="form-control">
+                      <label className="label">
+                        <span className="label-text">Issuing Organization</span>
+                      </label>
+                      <input
+                        type="text"
+                        value={cert.issuingOrganization}
+                        onChange={(e) => handleArrayFieldChange('certifications', index, 'issuingOrganization', e.target.value)}
+                        className="input input-bordered input-sm"
+                        placeholder="e.g., Amazon Web Services"
+                      />
+                    </div>
+                    
+                    <div className="form-control">
+                      <label className="label">
+                        <span className="label-text">Date Obtained</span>
+                      </label>
+                      <input
+                        type="date"
+                        value={cert.dateObtained}
+                        onChange={(e) => handleArrayFieldChange('certifications', index, 'dateObtained', e.target.value)}
+                        className="input input-bordered input-sm"
+                      />
+                    </div>
+                    
+                    <div className="md:col-span-3 flex justify-end">
+                      <button
+                        type="button"
+                        onClick={() => removeArrayField('certifications', index)}
+                        className="btn btn-error btn-outline btn-sm"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                        Remove
+                      </button>
+                    </div>
                   </div>
-                  
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Issuing Organization</label>
-                    <input
-                      type="text"
-                      value={cert.issuingOrganization}
-                      onChange={(e) => handleArrayFieldChange('certifications', index, 'issuingOrganization', e.target.value)}
-                      className="w-full px-3 py-2 text-black border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
-                      placeholder="e.g., Amazon Web Services"
-                    />
-                  </div>
-                  
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Date Obtained</label>
-                    <input
-                      type="date"
-                      value={cert.dateObtained}
-                      onChange={(e) => handleArrayFieldChange('certifications', index, 'dateObtained', e.target.value)}
-                      className="w-full px-3 py-2 text-black border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
-                    />
-                  </div>
-                  
-                  <div className="md:col-span-3 flex justify-end">
-                    <button
-                      type="button"
-                      onClick={() => removeArrayField('certifications', index)}
-                      className="px-3 py-2 bg-red-100 text-red-600 rounded-lg hover:bg-red-200 transition-colors flex items-center space-x-2"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                      <span>Remove</span>
-                    </button>
-                  </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
 
             {/* Submit Button */}
@@ -608,17 +664,17 @@ const SkillsExperienceForm = () => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="px-8 py-4 bg-green-600 text-white text-lg font-medium rounded-lg hover:bg-green-700 disabled:bg-green-400 disabled:cursor-not-allowed transition-colors flex items-center space-x-3"
+                className="btn btn-primary btn-lg"
               >
                 {isSubmitting ? (
                   <>
-                    <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                    <span>Submitting...</span>
+                    <span className="loading loading-spinner loading-sm"></span>
+                    Submitting...
                   </>
                 ) : (
                   <>
                     <Save className="w-5 h-5" />
-                    <span>Submit Profile</span>
+                    Submit Profile
                   </>
                 )}
               </button>
@@ -626,25 +682,29 @@ const SkillsExperienceForm = () => {
 
             {/* Status Messages */}
             {submitStatus === 'success' && (
-              <div className="bg-green-50 border border-green-200 rounded-lg p-4 text-green-800 text-center">
-                ✅ Profile submitted successfully! Thank you for registering with us.
+              <div className="alert alert-success">
+                <span>Profile submitted successfully! Thank you for registering with us.</span>
               </div>
             )}
             
             {submitStatus === 'error' && (
-              <div className="bg-red-50 border border-red-200 rounded-lg p-4 text-red-800 text-center">
-                ❌ There was an error submitting your profile. Please check the form and try again.
+              <div className="alert alert-error">
+                <span>There was an error submitting your profile. Please check the form and try again.</span>
               </div>
             )}
             
             {submitStatus === 'validation_error' && (
-              <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 text-yellow-800 text-center">
-                ⚠️ Please fix the validation errors above and try again.
+              <div className="alert alert-warning">
+                <span>Please fix the validation errors above and try again.</span>
               </div>
             )}
           </div>
         </div>
       </form>
+
+      {/* Floating Animated Elements with theme colors */}
+      <div className="absolute -top-10 -right-10 w-40 h-40 bg-primary/10 rounded-full blur-2xl animate-pulse" />
+      <div className="absolute -bottom-10 -left-10 w-32 h-32 bg-secondary/10 rounded-full blur-xl animate-pulse delay-1000" />
     </div>
   );
 };
