@@ -250,10 +250,10 @@ export default function ProjectGalleryClient({ projects = [] }) {
 							</div>
 							<a 
 								href="/project/submit" 
-								className="mt-6 md:mt-0 inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-3 rounded-xl font-semibold shadow-lg shadow-emerald-600/25 hover:shadow-xl hover:shadow-emerald-600/30 transition-all duration-200 hover:-translate-y-0.5"
+								className="mt-6 md:mt-0 inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-xl font-semibold shadow-lg shadow-emerald-600/25 hover:shadow-xl hover:shadow-emerald-600/30 transition-all duration-200 hover:-translate-y-0.5"
 							>
 								<span className="text-lg">✨</span>
-								Submit Project
+								Create Project
 							</a>
 						</div>
 
