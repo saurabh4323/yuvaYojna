@@ -3,6 +3,7 @@ import "./globals.css";
 import "./accessibility.css"; // Add this import for accessibility styles
 import Provider from "./sessionProvider";
 import Navbar from "@/components/Navbar";
+import GovernmentFooter from "@/components/Footer";
 import { TranslationProvider } from "@/context/TranslationContext";
 import AutoTranslatePage from "@/components/AutoTranslatePage";
 import VoiceControlProvider from "@/context/VoiceControlContext";
@@ -97,6 +98,7 @@ export default function RootLayout({ children }) {
             </VoiceControlProvider>
           </TranslationProvider>
           </DaisyThemeProvider>
+          <GovernmentFooter />
         </Provider>
       </body>
     </html>
