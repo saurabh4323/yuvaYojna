@@ -337,8 +337,8 @@ const checkAuthStatus = async () => {
 
   const handleProfileClick = () => {
     if (userProfile) {
-      speak('Opening profile page');
-      window.location.href = '/profiles';
+      // speak('Opening profile page');
+      window.location.href = `/user/profile/${userProfile.email}`;
     } else if (userToken) {
       speak('Opening user profile');
       window.location.href = `/user/profile/${userToken}`;
