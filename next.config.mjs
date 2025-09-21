@@ -1,5 +1,7 @@
-const withPWA = require('next-pwa')({
-  dest: 'public'
-})
+import withPWA from 'next-pwa';
 
-module.exports = withPWA({})
+const nextConfig = withPWA({
+  dest: 'public'
+})({});
+
+export default nextConfig;
