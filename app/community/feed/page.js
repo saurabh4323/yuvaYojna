@@ -299,16 +299,7 @@ export default function CommunityFeed() {
               </div>
               
               {/* Community Stats */}
-              <div className="flex space-x-6 text-sm text-base-content opacity-70">
-                <div className="flex items-center">
-                  <Users className="w-4 h-4 mr-2" />
-                  <span>1,247 members</span>
-                </div>
-                <div className="flex items-center">
-                  <FileText className="w-4 h-4 mr-2" />
-                  <span>156 posts</span>
-                </div>
-              </div>
+              
             </div>
           </div>
         </div>

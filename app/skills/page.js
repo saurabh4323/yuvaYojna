@@ -1,14 +1,13 @@
-"use client";
+'use client';
 import React, { useState, useEffect } from 'react';
-import { Edit3, Download, MapPin, Clock, Building2, Users, Calendar, ExternalLink, Star, TrendingUp } from 'lucide-react';
-import { useDaisyTheme } from '@/context/DaisyThemeContext';
+import { FileText, Download, MapPin, Clock, Building2, Users, Calendar, ExternalLink, Star, TrendingUp } from 'lucide-react';
 
 const SkillsDashboard = () => {
   const [a, setA] = useState(4);
   const show = () => {
     setA(a+2);
   }
-  const { theme } = useDaisyTheme();
+  
   const [userSkills, setUserSkills] = useState([]);
   const [matchingInternships, setMatchingInternships] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -28,216 +27,216 @@ const SkillsDashboard = () => {
         { id: 8, name: 'TypeScript', proficiency: 'Advanced', experience: 3 }
       ]);
 
-setMatchingInternships([
-  {
-    id: 1,
-    title: 'Scheme of Internship of Students to DRDO Labs/Estts',
-    company: 'DRDO',
-    logo: '🛡',
-    location: 'India (DRDO Labs/Establishments)',
-    duration: '4 weeks to 6 months',
-    stipend: 'Unpaid (only in unclassified areas)',
-    applicants: null,
-    deadline: '2025-12-31',
-    matchingSkills: ['Engineering', 'General Sciences'],
-    skillMatch: 0,
-    description: 'Internship programme for UG/PG students in engineering and sciences, subject to lab approvals and vacancies.',
-    requirements: ['UG/PG in Engineering', 'General Sciences'],
-    link: 'https://www.drdo.gov.in/drdo/index.php/scheme-internship-students'
-  },
-  {
-    id: 2,
-    title: 'Paid Internship Scheme at ITR Chandipur',
-    company: 'DRDO',
-    logo: '🛡',
-    location: 'ITR Chandipur, India',
-    duration: '6 months',
-    stipend: 'Paid (as per scheme)',
-    applicants: null,
-    deadline: '2025-10-4',
-    matchingSkills: ['Engineering', 'Sciences'],
-    skillMatch: 0,
-    description: 'Paid internship opportunity at ITR Chandipur for students of various disciplines.',
-    requirements: ['UG/PG in Engineering or Sciences'],
-    link: 'https://timesofindia.indiatimes.com/...'
-  },
-  {
-    id: 3,
-    title: 'Internship & Student Project Trainee Schemes',
-    company: 'ISRO',
-    logo: '🚀',
-    location: 'India (ISRO Centres)',
-    duration: 'Internship: up to 45 days; Project trainee: longer',
-    stipend: 'Unpaid',
-    applicants: null,
-    deadline: '2025-12-1',
-    matchingSkills: ['Engineering', 'Science', 'Research'],
-    skillMatch: 0,
-    description: 'ISRO offers internship and project trainee schemes for UG, PG, and PhD students with specific CGPA requirements.',
-    requirements: ['UG/PG/PhD in relevant disciplines'],
-    link: 'https://www.isro.gov.in/InternshipAndProjects.html'
-  },
-  {
-    id: 4,
-    title: 'MCF Student Internships & Projects',
-    company: 'ISRO - Master Control Facility',
-    logo: '🛰',
-    location: 'MCF, India',
-    duration: '15 to 45 days',
-    stipend: 'Unpaid',
-    applicants: null,
-    deadline: '2025-11-3',
-    matchingSkills: ['Engineering', 'Science'],
-    skillMatch: 0,
-    description: 'Short-term internships and projects for UG/PG/PhD students with college permission at ISRO’s Master Control Facility.',
-    requirements: ['UG/PG/PhD in relevant subjects'],
-    link: 'https://www.mcf.gov.in/website/Internship'
-  },
-  {
-    id: 5,
-    title: 'External Student Internship',
-    company: 'ISRO - IIRS',
-    logo: '🛰',
-    location: 'IIRS, Dehradun, India',
-    duration: 'Varies (project-based)',
-    stipend: 'Unpaid',
-    applicants: null,
-    deadline: '2025-10-20',
-    matchingSkills: ['Remote Sensing', 'GIS', 'Science', 'Engineering'],
-    skillMatch: 0,
-    description: 'Project-based internships for engineering and science students at ISRO’s Indian Institute of Remote Sensing.',
-    requirements: ['UG/PG in Science or Engineering'],
-    link: 'https://www.iirs.gov.in/content/external-student-internship'
-  },
-  {
-    id: 6,
-    title: 'Internship Programme',
-    company: 'CSIR - CFTRI',
-    logo: '🥼',
-    location: 'CFTRI, India',
-    duration: '1-2 months',
-    stipend: 'Unpaid',
-    applicants: null,
-    deadline: '2025-12-10',
-    matchingSkills: ['Food Science', 'Technology'],
-    skillMatch: 0,
-    description: 'Short-term internships for UG/PG students in food science and technology at CFTRI.',
-    requirements: ['UG/PG in relevant disciplines'],
-    link: 'https://www.cftri.res.in/internship'
-  },
-  {
-    id: 7,
-    title: 'Internship/Training Programme',
-    company: 'CSIR - NGRI',
-    logo: '🌍',
-    location: 'NGRI, Hyderabad, India',
-    duration: '6-8 weeks',
-    stipend: 'Unpaid',
-    applicants: null,
-    deadline: '2025-11-7',
-    matchingSkills: ['Earth Sciences'],
-    skillMatch: 0,
-    description: 'Internship and training opportunities in Earth Sciences for UG/PG students at NGRI.',
-    requirements: ['UG/PG in Earth Sciences'],
-    link: 'https://www.ngri.res.in/cms/sac.php'
-  },
-  {
-    id: 8,
-    title: 'Student Internship/Project Training',
-    company: 'CSIR - NCL',
-    logo: '⚗',
-    location: 'NCL, Pune, India',
-    duration: '2-12 months',
-    stipend: 'Unpaid',
-    applicants: null,
-    deadline: '2025-9-30',
-    matchingSkills: ['Chemistry', 'Physics', 'Chemical Engineering'],
-    skillMatch: 0,
-    description: 'Internship and project training in chemistry, physics, and chemical engineering at NCL.',
-    requirements: ['UG/PG in relevant subjects'],
-    link: 'https://ncl-intern.ncl.res.in/'
-  },
-  {
-    id: 9,
-    title: 'Digital India Internship Scheme',
-    company: 'MeitY',
-    logo: '💻',
-    location: 'New Delhi / Remote',
-    duration: 'Varies',
-    stipend: 'As per guidelines',
-    applicants: null,
-    deadline: '2025-12-3',
-    matchingSkills: ['IT', 'Electronics', 'Digital Technologies'],
-    skillMatch: 0,
-    description: 'Internship opportunities under the Digital India programme for students in IT and technology domains.',
-    requirements: ['UG/PG in IT, Electronics, or related fields'],
-    link: 'https://www.meity.gov.in/meity-digital-india-internship-scheme-2023/'
-  },
-  {
-    id: 10,
-    title: 'Internships/Training',
-    company: 'Bhabha Atomic Research Centre (BARC)',
-    logo: '☢',
-    location: 'BARC, India',
-    duration: 'Varies',
-    stipend: 'As per scheme',
-    applicants: null,
-    deadline: '2025-10-12',
-    matchingSkills: ['Nuclear Science', 'Engineering'],
-    skillMatch: 0,
-    description: 'Internships and training opportunities in nuclear science, engineering, and technology at BARC.',
-    requirements: ['UG/PG in Science or Engineering'],
-    link: 'https://www.barc.gov.in/careers/'
-  },
-  {
-    id: 11,
-    title: 'Diamond Jubilee Research Interns Awards',
-    company: 'CSIR',
-    logo: '💎',
-    location: 'CSIR Labs, India',
-    duration: 'Varies',
-    stipend: 'Yes',
-    applicants: null,
-    deadline: '2025-12-1',
-    matchingSkills: ['Research', 'Science', 'Technology'],
-    skillMatch: 0,
-    description: 'Research exposure for students through internships at CSIR labs under the Diamond Jubilee Research Interns Awards scheme.',
-    requirements: ['Bachelor’s in Engg/Tech/Architecture/Pharmacy or Master’s in Science'],
-    link: 'https://www.csirhrdg.res.in/Home/Index/1/Default/2700/53'
-  },
-  {
-    id: 12,
-    title: 'ISTRAC Student Internship & Project Trainee',
-    company: 'ISRO - ISTRAC',
-    logo: '📡',
-    location: 'ISTRAC, India',
-    duration: 'Varies',
-    stipend: 'Unpaid',
-    applicants: null,
-    deadline: '2025-11-1',
-    matchingSkills: ['Engineering', 'Tracking Systems'],
-    skillMatch: 0,
-    description: 'Student project trainee scheme at ISRO’s telemetry, tracking, and command centre.',
-    requirements: ['Final-year UG/PG students'],
-    link: 'https://www.egovtschemes.com/istraci/'
-  },
-  {
-    id: 13,
-    title: 'Student Internships & Projects',
-    company: 'ISRO Centres (ISAC, SAC, PRL, etc.)',
-    logo: '🛰',
-    location: 'India (ISRO Centres)',
-    duration: 'Varies',
-    stipend: 'Unpaid',
-    applicants: null,
-    deadline: '2025-11-30',
-    matchingSkills: ['Engineering', 'Space Applications'],
-    skillMatch: 0,
-    description: 'Student internships and projects at ISRO centres including ISAC, SAC, and PRL.',
-    requirements: ['UG/PG/PhD in relevant disciplines'],
-    link: 'https://www.isro.gov.in/Internship.html'
-  }
-]);
+      setMatchingInternships([
+        {
+          id: 1,
+          title: 'Scheme of Internship of Students to DRDO Labs/Estts',
+          company: 'DRDO',
+          logo: '🛡',
+          location: 'India (DRDO Labs/Establishments)',
+          duration: '4 weeks to 6 months',
+          stipend: 'Unpaid (only in unclassified areas)',
+          applicants: null,
+          deadline: '2025-12-31',
+          matchingSkills: ['Engineering', 'General Sciences'],
+          skillMatch: 75,
+          description: 'Internship programme for UG/PG students in engineering and sciences, subject to lab approvals and vacancies.',
+          requirements: ['UG/PG in Engineering', 'General Sciences'],
+          link: 'https://www.drdo.gov.in/drdo/index.php/scheme-internship-students'
+        },
+        {
+          id: 2,
+          title: 'Paid Internship Scheme at ITR Chandipur',
+          company: 'DRDO',
+          logo: '🛡',
+          location: 'ITR Chandipur, India',
+          duration: '6 months',
+          stipend: 'Paid (as per scheme)',
+          applicants: 150,
+          deadline: '2025-10-4',
+          matchingSkills: ['Engineering', 'Sciences'],
+          skillMatch: 68,
+          description: 'Paid internship opportunity at ITR Chandipur for students of various disciplines.',
+          requirements: ['UG/PG in Engineering or Sciences'],
+          link: 'https://timesofindia.indiatimes.com/...'
+        },
+        {
+          id: 3,
+          title: 'Internship & Student Project Trainee Schemes',
+          company: 'ISRO',
+          logo: '🚀',
+          location: 'India (ISRO Centres)',
+          duration: 'Internship: up to 45 days; Project trainee: longer',
+          stipend: 'Unpaid',
+          applicants: 500,
+          deadline: '2025-12-1',
+          matchingSkills: ['Engineering', 'Science', 'Research'],
+          skillMatch: 82,
+          description: 'ISRO offers internship and project trainee schemes for UG, PG, and PhD students with specific CGPA requirements.',
+          requirements: ['UG/PG/PhD in relevant disciplines'],
+          link: 'https://www.isro.gov.in/InternshipAndProjects.html'
+        },
+        {
+          id: 4,
+          title: 'MCF Student Internships & Projects',
+          company: 'ISRO - Master Control Facility',
+          logo: '🛰',
+          location: 'MCF, India',
+          duration: '15 to 45 days',
+          stipend: 'Unpaid',
+          applicants: 200,
+          deadline: '2025-11-3',
+          matchingSkills: ['Engineering', 'Science'],
+          skillMatch: 71,
+          description: 'Short-term internships and projects for UG/PG/PhD students with college permission at ISRO\'s Master Control Facility.',
+          requirements: ['UG/PG/PhD in relevant subjects'],
+          link: 'https://www.mcf.gov.in/website/Internship'
+        },
+        {
+          id: 5,
+          title: 'External Student Internship',
+          company: 'ISRO - IIRS',
+          logo: '🛰',
+          location: 'IIRS, Dehradun, India',
+          duration: 'Varies (project-based)',
+          stipend: 'Unpaid',
+          applicants: 300,
+          deadline: '2025-10-20',
+          matchingSkills: ['Remote Sensing', 'GIS', 'Science', 'Engineering'],
+          skillMatch: 64,
+          description: 'Project-based internships for engineering and science students at ISRO\'s Indian Institute of Remote Sensing.',
+          requirements: ['UG/PG in Science or Engineering'],
+          link: 'https://www.iirs.gov.in/content/external-student-internship'
+        },
+        {
+          id: 6,
+          title: 'Internship Programme',
+          company: 'CSIR - CFTRI',
+          logo: '🥼',
+          location: 'CFTRI, India',
+          duration: '1-2 months',
+          stipend: 'Unpaid',
+          applicants: 100,
+          deadline: '2025-12-10',
+          matchingSkills: ['Food Science', 'Technology'],
+          skillMatch: 45,
+          description: 'Short-term internships for UG/PG students in food science and technology at CFTRI.',
+          requirements: ['UG/PG in relevant disciplines'],
+          link: 'https://www.cftri.res.in/internship'
+        },
+        {
+          id: 7,
+          title: 'Internship/Training Programme',
+          company: 'CSIR - NGRI',
+          logo: '🌍',
+          location: 'NGRI, Hyderabad, India',
+          duration: '6-8 weeks',
+          stipend: 'Unpaid',
+          applicants: 80,
+          deadline: '2025-11-7',
+          matchingSkills: ['Earth Sciences'],
+          skillMatch: 52,
+          description: 'Internship and training opportunities in Earth Sciences for UG/PG students at NGRI.',
+          requirements: ['UG/PG in Earth Sciences'],
+          link: 'https://www.ngri.res.in/cms/sac.php'
+        },
+        {
+          id: 8,
+          title: 'Student Internship/Project Training',
+          company: 'CSIR - NCL',
+          logo: '⚗',
+          location: 'NCL, Pune, India',
+          duration: '2-12 months',
+          stipend: 'Unpaid',
+          applicants: 250,
+          deadline: '2025-9-30',
+          matchingSkills: ['Chemistry', 'Physics', 'Chemical Engineering'],
+          skillMatch: 58,
+          description: 'Internship and project training in chemistry, physics, and chemical engineering at NCL.',
+          requirements: ['UG/PG in relevant subjects'],
+          link: 'https://ncl-intern.ncl.res.in/'
+        },
+        {
+          id: 9,
+          title: 'Digital India Internship Scheme',
+          company: 'MeitY',
+          logo: '💻',
+          location: 'New Delhi / Remote',
+          duration: 'Varies',
+          stipend: 'As per guidelines',
+          applicants: 1000,
+          deadline: '2025-12-3',
+          matchingSkills: ['IT', 'Electronics', 'Digital Technologies'],
+          skillMatch: 88,
+          description: 'Internship opportunities under the Digital India programme for students in IT and technology domains.',
+          requirements: ['UG/PG in IT, Electronics, or related fields'],
+          link: 'https://www.meity.gov.in/meity-digital-india-internship-scheme-2023/'
+        },
+        {
+          id: 10,
+          title: 'Internships/Training',
+          company: 'Bhabha Atomic Research Centre (BARC)',
+          logo: '☢',
+          location: 'BARC, India',
+          duration: 'Varies',
+          stipend: 'As per scheme',
+          applicants: 400,
+          deadline: '2025-10-12',
+          matchingSkills: ['Nuclear Science', 'Engineering'],
+          skillMatch: 61,
+          description: 'Internships and training opportunities in nuclear science, engineering, and technology at BARC.',
+          requirements: ['UG/PG in Science or Engineering'],
+          link: 'https://www.barc.gov.in/careers/'
+        },
+        {
+          id: 11,
+          title: 'Diamond Jubilee Research Interns Awards',
+          company: 'CSIR',
+          logo: '💎',
+          location: 'CSIR Labs, India',
+          duration: 'Varies',
+          stipend: 'Yes',
+          applicants: 600,
+          deadline: '2025-12-1',
+          matchingSkills: ['Research', 'Science', 'Technology'],
+          skillMatch: 79,
+          description: 'Research exposure for students through internships at CSIR labs under the Diamond Jubilee Research Interns Awards scheme.',
+          requirements: ['Bachelor\'s in Engg/Tech/Architecture/Pharmacy or Master\'s in Science'],
+          link: 'https://www.csirhrdg.res.in/Home/Index/1/Default/2700/53'
+        },
+        {
+          id: 12,
+          title: 'ISTRAC Student Internship & Project Trainee',
+          company: 'ISRO - ISTRAC',
+          logo: '📡',
+          location: 'ISTRAC, India',
+          duration: 'Varies',
+          stipend: 'Unpaid',
+          applicants: 180,
+          deadline: '2025-11-1',
+          matchingSkills: ['Engineering', 'Tracking Systems'],
+          skillMatch: 73,
+          description: 'Student project trainee scheme at ISRO\'s telemetry, tracking, and command centre.',
+          requirements: ['Final-year UG/PG students'],
+          link: 'https://www.egovtschemes.com/istraci/'
+        },
+        {
+          id: 13,
+          title: 'Student Internships & Projects',
+          company: 'ISRO Centres (ISAC, SAC, PRL, etc.)',
+          logo: '🛰',
+          location: 'India (ISRO Centres)',
+          duration: 'Varies',
+          stipend: 'Unpaid',
+          applicants: 750,
+          deadline: '2025-11-30',
+          matchingSkills: ['Engineering', 'Space Applications'],
+          skillMatch: 77,
+          description: 'Student internships and projects at ISRO centres including ISAC, SAC, and PRL.',
+          requirements: ['UG/PG/PhD in relevant disciplines'],
+          link: 'https://www.isro.gov.in/Internship.html'
+        }
+      ]);
       setLoading(false);
     }, 1000);
   }, []);
@@ -258,19 +257,22 @@ setMatchingInternships([
     return 'text-error';
   };
 
-  const handleEditSkills = () => {
-    // Navigate to /skills/fill
-    window.location.href = '/skills/fill';
+  const handleCreateResume = () => {
+    // Navigate to resume builder - you can implement routing here
+    console.log('Navigating to resume builder...');
+    // For demo purposes, you could show a modal or navigate to a different component
+   window.location.href = '/skills/fill'; // Example navigation
   };
 
   const handleDownloadResume = () => {
     // Implement resume download logic
-    console.log('Downloading resume...');
+    console.log('Downloading existing resume...');
+    alert('first create your resume!');
   };
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-base-200 flex items-center justify-center" data-theme={theme}>
+      <div className="min-h-screen bg-base-200 flex items-center justify-center">
         <div className="text-center">
           <span className="loading loading-spinner loading-lg text-primary"></span>
           <p className="text-base-content font-medium mt-4">Loading your skills dashboard...</p>
@@ -280,7 +282,7 @@ setMatchingInternships([
   }
 
   return (
-    <div className="min-h-screen bg-base-200" data-theme={theme}>
+    <div className="min-h-screen bg-base-200">
       {/* Skills Section */}
       <div className="bg-gradient-to-r from-primary to-secondary text-primary-content">
         <div className="max-w-7xl mx-auto px-6 py-12">
@@ -291,11 +293,11 @@ setMatchingInternships([
             </div>
             <div className="flex space-x-4">
               <button
-                onClick={handleEditSkills}
+                onClick={handleCreateResume}
                 className="btn btn-outline btn-primary-content"
               >
-                <Edit3 className="w-5 h-5" />
-                Edit Skills
+                <FileText className="w-5 h-5" />
+                Create Your Resume
               </button>
               <button
                 onClick={handleDownloadResume}
@@ -355,7 +357,9 @@ setMatchingInternships([
                     <div className="rating rating-sm">
                       <input type="radio" className="mask mask-star-2 bg-warning" />
                     </div>
-                    <span className="font-bold text-primary-content">{internship.skillMatch}%</span>
+                    <span className={`font-bold ${getSkillMatchColor(internship.skillMatch)}`}>
+                      {internship.skillMatch}%
+                    </span>
                   </div>
                 </div>
                 
@@ -388,7 +392,7 @@ setMatchingInternships([
                   </div>
                   <div className="flex items-center text-base-content/70">
                     <Users className="w-4 h-4 mr-2" />
-                    <span>{internship.applicants} applicants</span>
+                    <span>{internship.applicants ? `${internship.applicants} applicants` : 'Open applications'}</span>
                   </div>
                 </div>
 
@@ -427,9 +431,8 @@ setMatchingInternships([
           ))}
         </div>
 
-      
         <div className="text-center mt-12">
-          <button className="btn btn-primary btn-lg" onClick={show }>
+          <button className="btn btn-primary btn-lg" onClick={show}>
             View All Matching Opportunities →
           </button>
         </div>
