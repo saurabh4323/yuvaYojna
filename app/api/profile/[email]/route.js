@@ -4,7 +4,7 @@ import connectdb from "@/config/ConnectDb";
 import UserProfile from "@/model/userProfile";
 
 export async function GET(request, { params }) {
-  const { email } = params;
+  const { email } = await params;
   
   try {
     await connectdb();

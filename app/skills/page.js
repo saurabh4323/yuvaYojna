@@ -309,23 +309,7 @@ const SkillsDashboard = () => {
             </div>
           </div>
 
-          {/* Skills Grid */}
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
-            {userSkills.map((skill) => (
-              <div key={skill.id} className="card bg-base-100/10 backdrop-blur-sm border border-base-100/20">
-                <div className="card-body p-4">
-                  <h3 className="font-semibold text-primary-content mb-2">{skill.name}</h3>
-                  <div className={`badge ${getProficiencyBadge(skill.proficiency)} badge-sm mb-2`}>
-                    {skill.proficiency}
-                  </div>
-                  <div className="flex items-center text-primary-content/70 text-sm">
-                    <Clock className="w-4 h-4 mr-1" />
-                    {skill.experience}y exp
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+         
         </div>
       </div>
 
